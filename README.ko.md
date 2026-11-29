@@ -122,3 +122,7 @@ xcodegen generate
 ## 라이선스
 
 [GPL-3.0](LICENSE). foliate-js는 MIT 라이선스를 유지합니다(`Web/foliate/LICENSE`).
+
+---
+
+<sub>Made by Felix Atelier</sub>

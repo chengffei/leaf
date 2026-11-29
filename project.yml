@@ -29,7 +29,7 @@ targets:
         CFBundleVersion: "15"
         LSMinimumSystemVersion: "15.0"
         LSApplicationCategoryType: public.app-category.books
-        NSHumanReadableCopyright: "© 2026 Felix"
+        NSHumanReadableCopyright: "© 2026 Felix Atelier"
         CFBundleDocumentTypes:
           - CFBundleTypeName: EPUB Book
             CFBundleTypeRole: Viewer

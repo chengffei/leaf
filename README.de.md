@@ -122,3 +122,7 @@ Beiträge sind willkommen. Für Code-Beiträge musst du dem [Contributor License
 ## Lizenz
 
 [GPL-3.0](LICENSE). foliate-js behält seine MIT-Lizenz in `Web/foliate/LICENSE`.
+
+---
+
+<sub>Made by Felix Atelier</sub>

@@ -122,3 +122,7 @@ xcodegen generate
 ## 协议
 
 [GPL-3.0](LICENSE)。foliate-js 仍按 MIT 协议，见 `Web/foliate/LICENSE`。
+
+---
+
+<sub>Made by Felix Atelier</sub>
