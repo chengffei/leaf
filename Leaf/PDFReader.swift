@@ -292,22 +292,16 @@ final class PDFController: NSObject, PDFDocumentDelegate {
         appliedDark = dark
 
         let tint: ThemedPage.Tint
-        let background: NSColor
         switch theme {
-        case .sepia:
-            tint = .multiply(NSColor(hex: 0xF4ECD8).cgColor); background = NSColor(hex: 0xE9DFC6)
-        case .eink:
-            tint = .multiply(NSColor(hex: 0xECEAE4).cgColor); background = NSColor(hex: 0xDCDAD3)
+        case .sepia, .eink:
+            tint = .multiply(NSColor(hex: theme.pageBackgroundHex(dark: dark)).cgColor)
         default:
-            if dark {
-                tint = .dark(bg: NSColor(hex: 0x1C1C1E).cgColor, fg: NSColor(hex: 0xE5E5E7).cgColor)
-                background = NSColor(hex: 0x111112)
-            } else {
-                tint = .none; background = NSColor(hex: 0xECEBE8)
-            }
+            tint = dark
+                ? .dark(bg: NSColor(hex: theme.pageBackgroundHex(dark: dark)).cgColor, fg: NSColor(hex: 0xE5E5E7).cgColor)
+                : .none
         }
         ThemedPage.tint = tint
-        view.backgroundColor = background
+        view.backgroundColor = NSColor(hex: theme.pdfBackgroundHex(dark: dark))
         redraw()
     }
 

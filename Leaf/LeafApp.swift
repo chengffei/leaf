@@ -8,7 +8,6 @@ struct LeafApp: App {
         DocumentGroup(viewing: BookDocument.self) { file in
             BookWindow(book: file.document)
                 .frame(minWidth: 420, minHeight: 360)
-                .toolbarBackgroundVisibility(.hidden, for: .windowToolbar)
         }
         .defaultSize(width: 760, height: 920)
         .commands { ReaderCommands() }
