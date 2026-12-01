@@ -7,13 +7,22 @@ struct BookWindow: View {
     @State private var introducing = true
     @State private var pageText = ""
     @State private var asksDefault = false
+    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.openSettings) private var openSettings
     private let settings = ReaderSettings.shared
     private var chromeVisible: Bool { introducing || model.showsTOC || model.hoversTop || model.showsTypography }
 
+    private var windowBackground: NSColor {
+        let theme = settings.theme
+        let dark = (theme.colorScheme ?? colorScheme) == .dark
+        let hex = book.isPDF ? theme.pdfBackgroundHex(dark: dark) : theme.pageBackgroundHex(dark: dark)
+        return NSColor(hex: hex)
+    }
+
     var body: some View {
         // 目录是浮动面板，盖在正文上：推挤式侧栏会让书重新分页，读者刚看到的那页就变了
         ZStack(alignment: .topLeading) {
+            // 保留系统标题栏的空白拖动区域，让正文从工具栏下方开始。
             Group {
                 if book.isPDF {
                     PDFReaderView(book: book, model: model, theme: settings.theme, zoom: model.pdfZoom)
@@ -22,8 +31,6 @@ struct BookWindow: View {
                     ReaderView(book: book, model: model, prefs: settings.prefs)
                 }
             }
-            // 铺到窗口顶部（标题文字已移除，按钮悬停才浮现）
-            .ignoresSafeArea(.container, edges: .top)
             if model.showsTOC {
                 TOCPanel(model: model)
                     .id("panel")
@@ -71,7 +78,8 @@ struct BookWindow: View {
         .background(
             WindowChrome(
                 visible: chromeVisible,
-                title: model.title
+                title: model.title,
+                background: windowBackground
             ) { hovering in
                 if model.hoversTop != hovering { model.hoversTop = hovering }
             }
@@ -384,11 +392,12 @@ struct TOCSidebar: View {
 }
 
 /// 红绿灯与工具栏只在需要时出现：目录或 Aa 面板打开、或鼠标停在窗口顶部。
-/// 垫在整个窗口背后，用追踪区感知鼠标（不参与点击），淡入淡出整条标题栏。
+/// 在窗口外框追踪鼠标（不参与点击），淡入淡出整条标题栏。
 struct WindowChrome: NSViewRepresentable {
     let visible: Bool
     /// 书名：标题栏隐藏着，但窗口菜单、调度中心、⌘` 用它；没有书名时保留文件名
     let title: String
+    let background: NSColor
     let onHoverTop: (Bool) -> Void
 
     func makeNSView(context: Context) -> TrackingView { TrackingView() }
@@ -396,22 +405,56 @@ struct WindowChrome: NSViewRepresentable {
     func updateNSView(_ view: TrackingView, context: Context) {
         view.onHoverTop = onHoverTop
         view.setChromeVisible(visible)
+        view.background = background
         if !title.isEmpty, let window = view.window, window.title != title { window.title = title }
     }
 
     final class TrackingView: NSView {
         var onHoverTop: (Bool) -> Void = { _ in }
+        var background: NSColor = .windowBackgroundColor {
+            didSet {
+                if oldValue != background { applyBackground() }
+            }
+        }
         private var visible = true
-        private static let band: CGFloat = 60 // 比带工具栏的标题栏（52pt）略高，按钮出现前鼠标已在区内
+        private weak var trackingHost: NSView?
+        private var windowTrackingArea: NSTrackingArea?
 
         override func hitTest(_ point: NSPoint) -> NSView? { nil }
 
+        override func viewWillMove(toWindow newWindow: NSWindow?) {
+            if let windowTrackingArea {
+                trackingHost?.removeTrackingArea(windowTrackingArea)
+            }
+            windowTrackingArea = nil
+            trackingHost = nil
+            super.viewWillMove(toWindow: newWindow)
+        }
+
         override func viewDidMoveToWindow() {
             super.viewDidMoveToWindow()
+            // 正文视图从工具栏下方开始，追踪区要装在同时包住正文和标题栏的外框。
+            if let host = window?.contentView?.superview {
+                let area = NSTrackingArea(
+                    rect: .zero,
+                    options: [.mouseMoved, .mouseEnteredAndExited, .activeAlways, .inVisibleRect],
+                    owner: self
+                )
+                host.addTrackingArea(area)
+                trackingHost = host
+                windowTrackingArea = area
+            }
             // 书名改在侧栏头部，窗口菜单里仍是文件名。不用 .toolbar(removing: .title)：那样 Aa 会挤到左边
             window?.titleVisibility = .hidden
+            window?.titlebarAppearsTransparent = true
+            window?.titlebarSeparatorStyle = .none
+            applyBackground()
             applyAlpha(animated: false)
             rememberFrame()
+        }
+
+        private func applyBackground() {
+            window?.backgroundColor = background
         }
 
         // MARK: 窗口位置与大小
@@ -454,23 +497,15 @@ struct WindowChrome: NSViewRepresentable {
             UserDefaults.standard.set(NSStringFromRect(window.frame), forKey: Self.frameKey)
         }
 
-        override func updateTrackingAreas() {
-            super.updateTrackingAreas()
-            trackingAreas.forEach(removeTrackingArea)
-            addTrackingArea(NSTrackingArea(
-                rect: .zero,
-                options: [.mouseMoved, .mouseEnteredAndExited, .activeAlways, .inVisibleRect],
-                owner: self
-            ))
-        }
-
         override func mouseMoved(with event: NSEvent) { report(event) }
         override func mouseEntered(with event: NSEvent) { report(event) }
         override func mouseExited(with event: NSEvent) { onHoverTop(false) }
 
         private func report(_ event: NSEvent) {
             guard let window else { return }
-            onHoverTop(window.frame.height - event.locationInWindow.y < Self.band)
+            // 以实际工具栏高度为准，并留出一点提前触发的空间。
+            let revealY = window.contentLayoutRect.maxY - 8
+            onHoverTop(event.locationInWindow.y >= revealY)
         }
 
         func setChromeVisible(_ newValue: Bool) {

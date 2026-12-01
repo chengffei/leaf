@@ -140,6 +140,24 @@ enum Theme: String, CaseIterable, Identifiable, Codable {
         case .dark: .dark
         }
     }
+
+    // 对应 Web/app.css 的阅读底色。
+    func pageBackgroundHex(dark: Bool) -> UInt32 {
+        switch self {
+        case .sepia: 0xF4ECD8
+        case .eink: 0xECEAE4
+        default: dark ? 0x1C1C1E : 0xFBFAF7
+        }
+    }
+
+    // PDF 标题栏跟随页边的画布色。
+    func pdfBackgroundHex(dark: Bool) -> UInt32 {
+        switch self {
+        case .sepia: 0xE9DFC6
+        case .eink: 0xDCDAD3
+        default: dark ? 0x111112 : 0xECEBE8
+        }
+    }
 }
 
 /// 推给页面的全部排版参数；字段名与 app.js 的 prefs 一致
