@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leaf — 本棚のいらない Mac 用電子書籍リーダー、縦書き対応</title>
-<meta name="description" content="無料でオープンソースの Mac 用電子書籍リーダー。EPUB、MOBI、AZW3、PDF、FB2、CBZ をダブルクリックで読み、ウインドウを閉じれば終了。縦書きの本はそのまま縦書きで、ルビも表示。ライブラリもアカウントも不要。ネイティブアプリ、約 5 MB。">
+<meta name="description" content="無料でオープンソースの Mac 用電子書籍リーダー。EPUB、MOBI、AZW3、PDF、FB2、CBZ、TXT をダブルクリックで読み、ウインドウを閉じれば終了。縦書きの本はそのまま縦書きで、ルビも表示。ライブラリもアカウントも不要。ネイティブアプリ、約 5 MB。">
 <link rel="canonical" href="https://chengffei.github.io/leaf/ja/">
 <link rel="alternate" hreflang="en" href="https://chengffei.github.io/leaf/">
 <link rel="alternate" hreflang="zh-Hans" href="https://chengffei.github.io/leaf/zh/">
@@ -45,12 +45,12 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Leaf",
-  "description": "無料でオープンソースの Mac 用電子書籍リーダー。EPUB、MOBI、AZW3、PDF、FB2、CBZ を開く。縦書き対応。ライブラリもアカウントも不要。",
+  "description": "無料でオープンソースの Mac 用電子書籍リーダー。EPUB、MOBI、AZW3、PDF、FB2、CBZ、TXT を開く。縦書き対応。ライブラリもアカウントも不要。",
   "applicationCategory": "ProductivityApplication",
   "applicationSubCategory": "Ebook reader",
   "operatingSystem": "macOS 15 or later",
-  "softwareVersion": "0.5.2",
-  "dateModified": "2026-12-08",
+  "softwareVersion": "0.5.3",
+  "dateModified": "2026-12-19",
   "inLanguage": "ja",
   "url": "https://chengffei.github.io/leaf/ja/",
   "downloadUrl": "https://github.com/chengffei/leaf/releases/latest/download/Leaf.dmg",
@@ -60,7 +60,8 @@
     "application/vnd.amazon.mobi8-ebook",
     "application/pdf",
     "application/x-fictionbook+xml",
-    "application/vnd.comicbook+zip"
+    "application/vnd.comicbook+zip",
+    "text/plain"
   ],
   "screenshot": "https://chengffei.github.io/leaf/images/reading-ja.png",
   "image": "https://chengffei.github.io/leaf/images/icon.png",
@@ -98,7 +99,7 @@
       "name": "Mac 向けのシンプルな電子書籍リーダーはありますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Leaf は DRM のない EPUB、MOBI、AZW3 に加えて PDF、FB2、CBZ を、一冊ずつ別のウインドウで開きます。読む速さから推定した残り時間、位置番号、組版プリセット、その場で出る注、本の中の検索があり、ハイライト、メモ、ブックマークと書き出しもできます。縦書きの本は縦書きのまま。ウインドウを閉じれば終了。ストアもアカウントもありません。"
+        "text": "Leaf は DRM のない EPUB、MOBI、AZW3 に加えて PDF、FB2、CBZ、TXT を、一冊ずつ別のウインドウで開きます。読む速さから推定した残り時間、位置番号、組版プリセット、その場で出る注、本の中の検索があり、ハイライト、メモ、ブックマークと書き出しもできます。縦書きの本は縦書きのまま。ウインドウを閉じれば終了。ストアもアカウントもありません。"
       }
     },
     {
@@ -328,7 +329,7 @@
 
 <header class="hero wrap">
   <img class="icon" src="../images/icon-256.png" width="128" height="128" alt="Leaf app icon">
-  <p class="eyebrow">オープンソースの Mac 用電子書籍リーダー · EPUB · MOBI · AZW3 · PDF · FB2 · CBZ</p>
+  <p class="eyebrow">オープンソースの Mac 用電子書籍リーダー · EPUB · MOBI · AZW3 · PDF · FB2 · CBZ · TXT</p>
   <h1>ダブルクリックで読む。閉じれば終わり。</h1>
   <p class="lead">
     
@@ -357,7 +358,7 @@
 <section id="about" class="wrap narrow">
   <h2>Leaf とは</h2>
   <p class="definition">
-    Leaf は無料でオープンソースの Mac 用電子書籍リーダーです。EPUB、MOBI、AZW3、PDF、FB2、CBZ をダブルクリックすれば読めて、ウインドウを閉じれば終了します。ライブラリも、コピーも、アカウントもありません。読んだ場所は覚えています。縦書きの本はそのまま縦書きで開きます。ネイティブ SwiftUI アプリ、約 5 MB、macOS 15 以降。Amazon とは関係ありません。
+    Leaf は無料でオープンソースの Mac 用電子書籍リーダーです。EPUB、MOBI、AZW3、PDF、FB2、CBZ、TXT をダブルクリックすれば読めて、ウインドウを閉じれば終了します。ライブラリも、コピーも、アカウントもありません。読んだ場所は覚えています。縦書きの本はそのまま縦書きで開きます。ネイティブ SwiftUI アプリ、約 5 MB、macOS 15 以降。Amazon とは関係ありません。
     
   </p>
 </section>
@@ -421,8 +422,8 @@
     </div>
     <div class="card">
       <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg>
-      <h3>六つの形式</h3>
-      <p>EPUB、MOBI、AZW3、PDF、FB2、CBZ。変換不要。</p>
+      <h3>七つの形式</h3>
+      <p>EPUB、MOBI、AZW3、PDF、FB2、CBZ、TXT。変換不要。</p>
     </div>
     <div class="card">
       <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M5.5 8h1.5M5.5 11h1.5M5.5 14h1.5"/></svg>
@@ -530,7 +531,7 @@
   <p class="section-lead">インストールと使い方について。</p>
   <div class="faq">
     <details><summary>Mac で MOBI や AZW3 を開くには？</summary><p>Leaf をインストールして、Finder でファイルをダブルクリックするか、右クリックして「このアプリケーションで開く › Leaf」を選びます。DRM のないファイルに限ります。</p></details>
-    <details><summary>Mac 向けのシンプルな電子書籍リーダーはありますか？</summary><p>Leaf は DRM のない EPUB、MOBI、AZW3 に加えて PDF、FB2、CBZ を、一冊ずつ別のウインドウで開きます。読む速さから推定した残り時間、位置番号、組版プリセット、その場で出る注、本の中の検索があり、ハイライト、メモ、ブックマークと書き出しもできます。縦書きの本は縦書きのまま。ウインドウを閉じれば終了。ストアもアカウントもありません。</p></details>
+    <details><summary>Mac 向けのシンプルな電子書籍リーダーはありますか？</summary><p>Leaf は DRM のない EPUB、MOBI、AZW3 に加えて PDF、FB2、CBZ、TXT を、一冊ずつ別のウインドウで開きます。読む速さから推定した残り時間、位置番号、組版プリセット、その場で出る注、本の中の検索があり、ハイライト、メモ、ブックマークと書き出しもできます。縦書きの本は縦書きのまま。ウインドウを閉じれば終了。ストアもアカウントもありません。</p></details>
     <details><summary>Readest との違いは？</summary><p>Readest はクロスプラットフォームで、ライブラリ、同期、読み上げがあります。Leaf は Mac 専用で、意図的に少なくしています：ライブラリなし、同期なし、本を閉じれば終了。読んだ場所、ハイライト、ブックマークは専用フォルダに保存し、本のファイルには触れません。約 5 MB、Readest は約 67 MB。</p></details>
     <details><summary>Leaf は無料ですか？</summary><p>はい。無料で、GPL-3.0 のオープンソースです。</p></details>
     <details><summary>macOS が開発元を確認できないと言うのはなぜ？</summary><p>Leaf は Apple の公証を受けていません。一度開いて警告を閉じ、「システム設定 › プライバシーとセキュリティ」で「このまま開く」をクリックしてください。必要なのは一度だけです。</p></details>
@@ -547,7 +548,7 @@
   </p>
   <p><a href="https://github.com/chengffei/leaf">github.com/chengffei/leaf</a></p>
   <p>
-    作者 <a href="https://github.com/chengffei">Felix Atelier</a> · バージョン 0.5.2 · 最終更新 <time datetime="2026-12-08">2026年12月8日</time>
+    作者 <a href="https://github.com/chengffei">Felix Atelier</a> · バージョン 0.5.3 · 最終更新 <time datetime="2026-12-19">2026年12月19日</time>
     
   </p>
 </footer>

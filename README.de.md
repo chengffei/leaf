@@ -39,8 +39,10 @@ Ein Buch, ein Fenster. Doppelklicke im Finder auf ein Buch und lies los. Schlie�
 
 ## Gemacht zum Lesen
 
-- **Sechs Formate.** EPUB, MOBI, AZW3, PDF, FB2 und CBZ öffnen sich direkt, ohne Konvertierung. MOBI und AZW3 müssen DRM-frei sein. PDFs behalten ihr ursprüngliches Layout.
+- **Sieben Formate.** EPUB, MOBI, AZW3, PDF, FB2, CBZ und TXT öffnen sich direkt, ohne Konvertierung. MOBI und AZW3 müssen DRM-frei sein. PDFs behalten ihr ursprüngliches Layout.
+- **TXT mit Kapiteln.** UTF-8, GBK und Big5 werden von selbst erkannt, Überschriften wie Chapter 1 oder 第一章 ergeben das Inhaltsverzeichnis.
 - **Schrift nach deinem Geschmack.** Jede Schrift, Literata ist schon dabei. Größe von 80 bis 200 Prozent, fünf Stärken, dazu Zeilen-, Absatz- und Zeichenabstand, Ränder und Ausrichtung.
+- **Deine Einstellungen zählen.** Vom Buch in Pixeln festgelegte Größen folgen deiner Einstellung, seine Farben weichen dem Thema. Standardmäßig an.
 - **Vorlagen.** Kompakt, Standard, Groß, Sehschwäche und E-Ink. Eigene kannst du auch sichern.
 - **Themen.** Papier, Sepia, E-Ink und Dunkel, oder wie im System.
 - **Restzeit.** Klicke unten rechts für Prozent, Position oder die verbleibende Zeit im Kapitel oder Buch, geschätzt nach deinem Lesetempo.
@@ -62,7 +64,6 @@ Ein Buch, ein Fenster. Doppelklicke im Finder auf ein Buch und lies los. Schlie�
 
 ## Als Nächstes
 
-- Eigene Schrifteinstellungen vor denen des Verlags, und TXT-Dateien
 - Echte Seitenzahlen und ein Weg zurück nach dem Vorblättern
 - Finder-Vorschaubilder, Quick Look und Spotlight-Suche, später
 

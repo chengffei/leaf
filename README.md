@@ -39,8 +39,10 @@ One book, one window. Double-click a book in Finder and start reading. Close the
 
 ## Made for reading
 
-- **Six formats.** EPUB, MOBI, AZW3, PDF, FB2 and CBZ open as they are. MOBI and AZW3 must be DRM-free. PDFs keep their original layout.
+- **Seven formats.** EPUB, MOBI, AZW3, PDF, FB2, CBZ and TXT open as they are. MOBI and AZW3 must be DRM-free. PDFs keep their original layout.
+- **TXT, with chapters.** GBK, Big5 and UTF-8 are recognised on their own, and headings like Chapter 1 or 第一章 become the contents.
 - **Type, your way.** Any font, with Literata built in. Size from 80 to 200 percent, five weights, and your choice of spacing, margins and alignment.
+- **Your settings win.** Sizes a book fixes in pixels follow your size, and its own colours give way to the theme. On by default.
 - **Presets.** Compact, Standard, Large, Low Vision and E-ink. Save your own, too.
 - **Themes.** Paper, Sepia, E-ink and Dark, or follow the system.
 - **Time left.** Click the bottom-right corner to see percent, location, or time left in the chapter or book, based on how fast you read.
@@ -62,7 +64,6 @@ One book, one window. Double-click a book in Finder and start reading. Close the
 
 ## What's next
 
-- Your font settings over the publisher’s, and TXT files
 - Real page numbers, and a way back after flipping ahead
 - Finder thumbnails, Quick Look and Spotlight search, later
 

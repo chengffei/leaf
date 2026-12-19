@@ -39,8 +39,10 @@ Un livre, une fenêtre. Double-cliquez sur un livre dans le Finder et commencez 
 
 ## Conçue pour la lecture
 
-- **Six formats.** EPUB, MOBI, AZW3, PDF, FB2 et CBZ s’ouvrent tels quels, sans conversion. Les MOBI et AZW3 doivent être sans DRM. Les PDF gardent leur mise en page d’origine.
+- **Sept formats.** EPUB, MOBI, AZW3, PDF, FB2, CBZ et TXT s’ouvrent tels quels, sans conversion. Les MOBI et AZW3 doivent être sans DRM. Les PDF gardent leur mise en page d’origine.
+- **TXT découpés en chapitres.** UTF-8, GBK et Big5 sont reconnus d’eux-mêmes, et les titres comme Chapter 1 ou 第一章 forment la table des matières.
 - **Le texte à votre goût.** N’importe quelle police, avec Literata intégrée. Taille de 80 à 200 %, cinq graisses, et des réglages pour l’interligne, l’espace entre paragraphes, l’espacement des lettres, les marges et l’alignement.
+- **Vos réglages d’abord.** Les tailles fixées en pixels par le livre suivent votre réglage, et ses couleurs cèdent la place au thème. Activé par défaut.
 - **Préréglages.** Compact, Standard, Grand, Basse vision et Encre électronique. Vous pouvez aussi enregistrer les vôtres.
 - **Thèmes.** Papier, Sépia, Encre électronique et Sombre, ou celui du système.
 - **Temps restant.** Cliquez dans le coin inférieur droit pour afficher le pourcentage, l’emplacement, ou le temps restant dans le chapitre ou le livre, calculé d’après votre vitesse de lecture.
@@ -62,7 +64,6 @@ Un livre, une fenêtre. Double-cliquez sur un livre dans le Finder et commencez 
 
 ## À venir
 
-- Vos réglages de police avant ceux de l’éditeur, et les fichiers TXT
 - Les vrais numéros de page, et un retour après avoir feuilleté plus loin
 - Vignettes dans le Finder, Coup d’œil et recherche Spotlight, plus tard
 

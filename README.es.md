@@ -39,8 +39,10 @@ Un libro, una ventana. Haz doble clic en un libro en el Finder y empieza a leer.
 
 ## Pensado para leer
 
-- **Seis formatos.** EPUB, MOBI, AZW3, PDF, FB2 y CBZ se abren tal cual, sin convertir. Los MOBI y AZW3 deben estar libres de DRM. Los PDF conservan su diseño original.
+- **Siete formatos.** EPUB, MOBI, AZW3, PDF, FB2, CBZ y TXT se abren tal cual, sin convertir. Los MOBI y AZW3 deben estar libres de DRM. Los PDF conservan su diseño original.
+- **TXT por capítulos.** UTF-8, GBK y Big5 se reconocen solos, y títulos como Chapter 1 o 第一章 forman el índice.
 - **La letra a tu manera.** Cualquier tipo de letra, con Literata incluida. Tamaño del 80 al 200 %, cinco grosores y ajustes de interlineado, espacio entre párrafos, espaciado entre letras, márgenes y alineación.
+- **Tus ajustes mandan.** Los tamaños que el libro fija en píxeles siguen tu ajuste, y sus colores dejan paso al tema. Activado por defecto.
 - **Ajustes predefinidos.** Compacto, Estándar, Grande, Baja visión y Tinta electrónica. También puedes guardar los tuyos.
 - **Temas.** Papel, Sepia, Tinta electrónica y Oscuro, o el del sistema.
 - **Tiempo restante.** Haz clic en la esquina inferior derecha para ver el porcentaje, la posición o el tiempo que queda del capítulo o del libro, calculado según tu ritmo de lectura.
@@ -62,7 +64,6 @@ Un libro, una ventana. Haz doble clic en un libro en el Finder y empieza a leer.
 
 ## Próximamente
 
-- Tus ajustes de fuente por encima de los del editor, y archivos TXT
 - Números de página reales y una forma de volver tras hojear más adelante
 - Miniaturas en el Finder, Vista Rápida y búsqueda con Spotlight, más adelante
 

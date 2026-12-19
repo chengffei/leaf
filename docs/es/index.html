@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leaf — Lector gratuito de EPUB, MOBI y AZW3 para Mac, sin biblioteca</title>
-<meta name="description" content="Lector de ebooks gratuito y de código abierto para Mac. Doble clic en un EPUB, MOBI, AZW3, PDF, FB2 o CBZ para leer; cierra la ventana para salir. Sin biblioteca, sin cuenta. Nativo, unos 5 MB.">
+<meta name="description" content="Lector de ebooks gratuito y de código abierto para Mac. Doble clic en un EPUB, MOBI, AZW3, PDF, FB2, CBZ o TXT para leer; cierra la ventana para salir. Sin biblioteca, sin cuenta. Nativo, unos 5 MB.">
 <link rel="canonical" href="https://chengffei.github.io/leaf/es/">
 <link rel="alternate" hreflang="en" href="https://chengffei.github.io/leaf/">
 <link rel="alternate" hreflang="zh-Hans" href="https://chengffei.github.io/leaf/zh/">
@@ -45,12 +45,12 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Leaf",
-  "description": "Lector de ebooks gratuito y de código abierto para Mac: EPUB, MOBI, AZW3, PDF, FB2 y CBZ. Sin biblioteca, sin cuenta.",
+  "description": "Lector de ebooks gratuito y de código abierto para Mac: EPUB, MOBI, AZW3, PDF, FB2, CBZ y TXT. Sin biblioteca, sin cuenta.",
   "applicationCategory": "ProductivityApplication",
   "applicationSubCategory": "Ebook reader",
   "operatingSystem": "macOS 15 or later",
-  "softwareVersion": "0.5.2",
-  "dateModified": "2026-12-08",
+  "softwareVersion": "0.5.3",
+  "dateModified": "2026-12-19",
   "inLanguage": "es",
   "url": "https://chengffei.github.io/leaf/es/",
   "downloadUrl": "https://github.com/chengffei/leaf/releases/latest/download/Leaf.dmg",
@@ -60,7 +60,8 @@
     "application/vnd.amazon.mobi8-ebook",
     "application/pdf",
     "application/x-fictionbook+xml",
-    "application/vnd.comicbook+zip"
+    "application/vnd.comicbook+zip",
+    "text/plain"
   ],
   "screenshot": "https://chengffei.github.io/leaf/images/reading-es.png",
   "image": "https://chengffei.github.io/leaf/images/icon.png",
@@ -98,7 +99,7 @@
       "name": "¿Hay un lector de ebooks sencillo para Mac?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Leaf abre archivos EPUB, MOBI y AZW3 sin DRM, además de PDF, FB2 y CBZ, cada uno en su ventana. Muestra el tiempo restante según tu velocidad de lectura, números de posición, ajustes tipográficos, notas al pie en su sitio y búsqueda en el libro; puedes resaltar, tomar notas, marcar páginas y exportarlo todo. Cierra la ventana y se cierra. Sin tienda, sin cuenta."
+        "text": "Leaf abre archivos EPUB, MOBI y AZW3 sin DRM, además de PDF, FB2, CBZ y TXT, cada uno en su ventana. Muestra el tiempo restante según tu velocidad de lectura, números de posición, ajustes tipográficos, notas al pie en su sitio y búsqueda en el libro; puedes resaltar, tomar notas, marcar páginas y exportarlo todo. Cierra la ventana y se cierra. Sin tienda, sin cuenta."
       }
     },
     {
@@ -328,7 +329,7 @@
 
 <header class="hero wrap">
   <img class="icon" src="../images/icon-256.png" width="128" height="128" alt="Leaf app icon">
-  <p class="eyebrow">Lector de ebooks de código abierto para Mac · EPUB · MOBI · AZW3 · PDF · FB2 · CBZ</p>
+  <p class="eyebrow">Lector de ebooks de código abierto para Mac · EPUB · MOBI · AZW3 · PDF · FB2 · CBZ · TXT</p>
   <h1>Doble clic para leer. Cierra y listo.</h1>
   <p class="lead">
     
@@ -357,7 +358,7 @@
 <section id="about" class="wrap narrow">
   <h2>¿Qué es Leaf?</h2>
   <p class="definition">
-    Leaf es un lector de ebooks gratuito y de código abierto para Mac. Haz doble clic en un archivo EPUB, MOBI, AZW3, PDF, FB2 o CBZ para leerlo; cierra la ventana y Leaf se cierra. Sin biblioteca, sin copias, sin cuenta. Recuerda dónde te quedaste. App nativa en SwiftUI, unos 5 MB, macOS 15 o posterior. Sin relación con Amazon.
+    Leaf es un lector de ebooks gratuito y de código abierto para Mac. Haz doble clic en un archivo EPUB, MOBI, AZW3, PDF, FB2, CBZ o TXT para leerlo; cierra la ventana y Leaf se cierra. Sin biblioteca, sin copias, sin cuenta. Recuerda dónde te quedaste. App nativa en SwiftUI, unos 5 MB, macOS 15 o posterior. Sin relación con Amazon.
     
   </p>
 </section>
@@ -421,8 +422,8 @@
     </div>
     <div class="card">
       <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg>
-      <h3>Seis formatos</h3>
-      <p>EPUB, MOBI, AZW3, PDF, FB2 y CBZ. Sin conversión.</p>
+      <h3>Siete formatos</h3>
+      <p>EPUB, MOBI, AZW3, PDF, FB2, CBZ y TXT. Sin conversión.</p>
     </div>
     <div class="card">
       <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M5.5 8h1.5M5.5 11h1.5M5.5 14h1.5"/></svg>
@@ -530,7 +531,7 @@
   <p class="section-lead">Dudas habituales sobre instalar y usar Leaf.</p>
   <div class="faq">
     <details><summary>¿Cómo abro archivos MOBI y AZW3 en un Mac?</summary><p>Instala Leaf y haz doble clic en el archivo en el Finder, o haz clic derecho y elige Abrir con › Leaf. El archivo debe estar sin DRM.</p></details>
-    <details><summary>¿Hay un lector de ebooks sencillo para Mac?</summary><p>Leaf abre archivos EPUB, MOBI y AZW3 sin DRM, además de PDF, FB2 y CBZ, cada uno en su ventana. Muestra el tiempo restante según tu velocidad de lectura, números de posición, ajustes tipográficos, notas al pie en su sitio y búsqueda en el libro; puedes resaltar, tomar notas, marcar páginas y exportarlo todo. Cierra la ventana y se cierra. Sin tienda, sin cuenta.</p></details>
+    <details><summary>¿Hay un lector de ebooks sencillo para Mac?</summary><p>Leaf abre archivos EPUB, MOBI y AZW3 sin DRM, además de PDF, FB2, CBZ y TXT, cada uno en su ventana. Muestra el tiempo restante según tu velocidad de lectura, números de posición, ajustes tipográficos, notas al pie en su sitio y búsqueda en el libro; puedes resaltar, tomar notas, marcar páginas y exportarlo todo. Cierra la ventana y se cierra. Sin tienda, sin cuenta.</p></details>
     <details><summary>¿En qué se diferencia Leaf de Readest?</summary><p>Readest es multiplataforma, con biblioteca, sincronización y lectura en voz alta. Leaf es solo para Mac y hace menos a propósito: sin biblioteca, sin sincronización, y se cierra al cerrar el libro. Guarda tu posición, resaltados y marcadores en su propia carpeta, nunca en el archivo del libro. Unos 5 MB frente a 67 MB.</p></details>
     <details><summary>¿Leaf es gratis?</summary><p>Sí. Leaf es gratuito y de código abierto bajo la GPL-3.0.</p></details>
     <details><summary>¿Por qué macOS dice que no puede verificar el desarrollador?</summary><p>Leaf no está notarizado por Apple. Ábrelo una vez, cierra el aviso y ve a Ajustes del Sistema › Privacidad y seguridad y haz clic en Abrir de todos modos. Solo hace falta una vez.</p></details>
@@ -547,7 +548,7 @@
   </p>
   <p><a href="https://github.com/chengffei/leaf">github.com/chengffei/leaf</a></p>
   <p>
-    Hecho por <a href="https://github.com/chengffei">Felix Atelier</a> · Versión 0.5.2 · Última actualización <time datetime="2026-12-08">8 de diciembre de 2026</time>
+    Hecho por <a href="https://github.com/chengffei">Felix Atelier</a> · Versión 0.5.3 · Última actualización <time datetime="2026-12-19">19 de diciembre de 2026</time>
     
   </p>
 </footer>

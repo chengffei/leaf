@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leaf — 不建書庫的 Mac 電子書閱讀器，支援直排</title>
-<meta name="description" content="免費開源的 Mac 電子書閱讀器。按兩下 EPUB、MOBI、AZW3、PDF、FB2、CBZ 即讀，關窗即退。直排的書照原樣直排。沒有書庫，不用帳號。原生應用程式，約 5 MB。">
+<meta name="description" content="免費開源的 Mac 電子書閱讀器。按兩下 EPUB、MOBI、AZW3、PDF、FB2、CBZ、TXT 即讀，關窗即退。直排的書照原樣直排。沒有書庫，不用帳號。原生應用程式，約 5 MB。">
 <link rel="canonical" href="https://chengffei.github.io/leaf/zh-hant/">
 <link rel="alternate" hreflang="en" href="https://chengffei.github.io/leaf/">
 <link rel="alternate" hreflang="zh-Hans" href="https://chengffei.github.io/leaf/zh/">
@@ -45,12 +45,12 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Leaf",
-  "description": "免費開源的 Mac 電子書閱讀器，打開 EPUB、MOBI、AZW3、PDF、FB2、CBZ。沒有書庫，不用帳號。",
+  "description": "免費開源的 Mac 電子書閱讀器，打開 EPUB、MOBI、AZW3、PDF、FB2、CBZ、TXT。沒有書庫，不用帳號。",
   "applicationCategory": "ProductivityApplication",
   "applicationSubCategory": "Ebook reader",
   "operatingSystem": "macOS 15 or later",
-  "softwareVersion": "0.5.2",
-  "dateModified": "2026-12-08",
+  "softwareVersion": "0.5.3",
+  "dateModified": "2026-12-19",
   "inLanguage": "zh-Hant",
   "url": "https://chengffei.github.io/leaf/zh-hant/",
   "downloadUrl": "https://github.com/chengffei/leaf/releases/latest/download/Leaf.dmg",
@@ -60,7 +60,8 @@
     "application/vnd.amazon.mobi8-ebook",
     "application/pdf",
     "application/x-fictionbook+xml",
-    "application/vnd.comicbook+zip"
+    "application/vnd.comicbook+zip",
+    "text/plain"
   ],
   "screenshot": "https://chengffei.github.io/leaf/images/reading-zh-hant.png",
   "image": "https://chengffei.github.io/leaf/images/icon.png",
@@ -98,7 +99,7 @@
       "name": "Mac 上有簡單好用的電子書閱讀器嗎？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Leaf 能打開無 DRM 的 EPUB、MOBI、AZW3，以及 PDF、FB2、CBZ，一本書一個視窗。按你的閱讀速度估算剩餘時間，有位置號、排版預設、註腳就地彈出和全書尋找，能標示、寫筆記、加書籤並匯出。直排的書照原樣直排。關掉視窗就退出。沒有商店，不用帳號。"
+        "text": "Leaf 能打開無 DRM 的 EPUB、MOBI、AZW3，以及 PDF、FB2、CBZ、TXT，一本書一個視窗。按你的閱讀速度估算剩餘時間，有位置號、排版預設、註腳就地彈出和全書尋找，能標示、寫筆記、加書籤並匯出。直排的書照原樣直排。關掉視窗就退出。沒有商店，不用帳號。"
       }
     },
     {
@@ -328,7 +329,7 @@
 
 <header class="hero wrap">
   <img class="icon" src="../images/icon-256.png" width="128" height="128" alt="Leaf app icon">
-  <p class="eyebrow">開源的 Mac 電子書閱讀器 · EPUB · MOBI · AZW3 · PDF · FB2 · CBZ</p>
+  <p class="eyebrow">開源的 Mac 電子書閱讀器 · EPUB · MOBI · AZW3 · PDF · FB2 · CBZ · TXT</p>
   <h1>按兩下就讀，關窗就走。</h1>
   <p class="lead">
     
@@ -357,7 +358,7 @@
 <section id="about" class="wrap narrow">
   <h2>Leaf 是什麼？</h2>
   <p class="definition">
-    Leaf 是免費開源的 Mac 電子書閱讀器。按兩下 EPUB、MOBI、AZW3、PDF、FB2 或 CBZ 檔案即可閱讀，關閉視窗就退出。沒有書庫，不複製檔案，不用帳號。它記得你讀到哪。原生 SwiftUI 應用程式，約 5 MB，需要 macOS 15。與 Amazon 無關。
+    Leaf 是免費開源的 Mac 電子書閱讀器。按兩下 EPUB、MOBI、AZW3、PDF、FB2、CBZ 或 TXT 檔案即可閱讀，關閉視窗就退出。沒有書庫，不複製檔案，不用帳號。它記得你讀到哪。原生 SwiftUI 應用程式，約 5 MB，需要 macOS 15。與 Amazon 無關。
     
   </p>
 </section>
@@ -421,8 +422,8 @@
     </div>
     <div class="card">
       <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg>
-      <h3>六種格式</h3>
-      <p>EPUB、MOBI、AZW3、PDF、FB2、CBZ，無需轉換。</p>
+      <h3>七種格式</h3>
+      <p>EPUB、MOBI、AZW3、PDF、FB2、CBZ、TXT，無需轉換。</p>
     </div>
     <div class="card">
       <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M5.5 8h1.5M5.5 11h1.5M5.5 14h1.5"/></svg>
@@ -530,7 +531,7 @@
   <p class="section-lead">安裝與使用 Leaf 的常見問題。</p>
   <div class="faq">
     <details><summary>怎麼在 Mac 上打開 MOBI 和 AZW3 檔案？</summary><p>裝好 Leaf 後，在 Finder 裡按兩下檔案，或按右鍵選「打開檔案的應用程式 › Leaf」。檔案需要無 DRM。</p></details>
-    <details><summary>Mac 上有簡單好用的電子書閱讀器嗎？</summary><p>Leaf 能打開無 DRM 的 EPUB、MOBI、AZW3，以及 PDF、FB2、CBZ，一本書一個視窗。按你的閱讀速度估算剩餘時間，有位置號、排版預設、註腳就地彈出和全書尋找，能標示、寫筆記、加書籤並匯出。直排的書照原樣直排。關掉視窗就退出。沒有商店，不用帳號。</p></details>
+    <details><summary>Mac 上有簡單好用的電子書閱讀器嗎？</summary><p>Leaf 能打開無 DRM 的 EPUB、MOBI、AZW3，以及 PDF、FB2、CBZ、TXT，一本書一個視窗。按你的閱讀速度估算剩餘時間，有位置號、排版預設、註腳就地彈出和全書尋找，能標示、寫筆記、加書籤並匯出。直排的書照原樣直排。關掉視窗就退出。沒有商店，不用帳號。</p></details>
     <details><summary>Leaf 和 Readest 有什麼不同？</summary><p>Readest 跨平台，有書庫、同步和朗讀。Leaf 只做 Mac，刻意做得更少：沒有書庫，不同步，合上書就退出。閱讀位置、標示和書籤存在它自己的目錄裡，不碰書檔。約 5 MB，Readest 約 67 MB。</p></details>
     <details><summary>Leaf 免費嗎？</summary><p>免費，並以 GPL-3.0 授權開源。</p></details>
     <details><summary>為什麼 macOS 說無法驗證開發者？</summary><p>Leaf 沒有經過 Apple 公證。先打開一次並關掉提示，再到「系統設定 › 隱私權與安全性」按「強制打開」。只需操作一次。</p></details>
@@ -547,7 +548,7 @@
   </p>
   <p><a href="https://github.com/chengffei/leaf">github.com/chengffei/leaf</a></p>
   <p>
-    作者 <a href="https://github.com/chengffei">Felix Atelier</a> · 版本 0.5.2 · 最後更新 <time datetime="2026-12-08">2026 年 12 月 8 日</time>
+    作者 <a href="https://github.com/chengffei">Felix Atelier</a> · 版本 0.5.3 · 最後更新 <time datetime="2026-12-19">2026 年 12 月 19 日</time>
     
   </p>
 </footer>
