@@ -6410,6 +6410,98 @@
           }
         }
       }
+    },
+    "Override the Book’s Styles": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buchstile übergehen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignorar los estilos del libro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignorer les styles du livre"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本のスタイルより設定を優先"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "책 스타일보다 설정 우선"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "覆盖原书样式"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "覆寫原書樣式"
+          }
+        }
+      }
+    },
+    "Sizes the book fixes in pixels follow your size, and its text and background colors give way to the theme.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vom Buch in Pixeln festgelegte Größen folgen deiner Einstellung, Text- und Hintergrundfarben des Buchs weichen dem Thema."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los tamaños que el libro fija en píxeles siguen tu ajuste, y sus colores de texto y fondo dejan paso al tema."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les tailles fixées en pixels par le livre suivent votre réglage, et ses couleurs de texte et de fond cèdent la place au thème."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本がピクセルで固定した文字サイズも設定のサイズに従い、本の文字色と背景色はテーマに合わせます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "책이 픽셀로 고정한 글자 크기도 설정한 크기를 따르고, 책의 글자색과 배경색은 테마를 따릅니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "原书写死的字号也跟着字号设置走，原书的文字颜色和底色让位给主题。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "原書寫死的字級也跟著字級設定走，原書的文字顏色和底色讓位給主題。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

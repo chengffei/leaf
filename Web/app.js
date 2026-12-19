@@ -131,6 +131,7 @@ const DEFAULT_PREFS = {
   fontScale: 1, lineHeight: 1.7, font: 'original', margin: 'standard',
   maxWidth: 680, columns: 'auto', theme: 'system',
   weight: 0, align: 'justify', paragraphSpacing: 'original', letterSpacing: 'standard', writing: 'book',
+  overrideStyles: true,
 }
 let prefs = { ...DEFAULT_PREFS }
 try { prefs = { ...prefs, ...JSON.parse(query.get('prefs') ?? '{}') } } catch {}
@@ -194,6 +195,56 @@ const applyStyles = () => {
   })
 }
 
+// 「原书样式让位」（设置里默认开）：章节加载时改写书本自己的样式表和行内样式。
+// 字号：px、pt 和 medium 这类绝对字号不随根字号缩放，字号设置对它们无效；换算成 rem（16px = 1rem），
+// 原书的大小比例不变，又跟着字号设置走。颜色：去掉文字颜色和底色，交给主题（深色下的白底框、米黄下的灰字都是它们）。
+// 带 !important 的不动：Leaf 自己注入的样式都带，书里极少用。只在加载时做一次，所以开关改了要重开页面
+const ABSOLUTE_SIZE = { 'xx-small': 0.5625, 'x-small': 0.625, small: 0.8125, medium: 1, large: 1.125, 'x-large': 1.5, 'xx-large': 2, 'xxx-large': 3 }
+const toRem = value => {
+  const m = /^(-?[\d.]+)(px|pt)$/.exec(value)
+  if (m) return `${+(m[1] / (m[2] === 'pt' ? 12 : 16)).toFixed(4)}rem`
+  return ABSOLUTE_SIZE[value] ? `${ABSOLUTE_SIZE[value]}rem` : null
+}
+const overrideDeclarations = style => {
+  if (style.getPropertyPriority('font-size') !== 'important') {
+    const rem = toRem(style.getPropertyValue('font-size').trim())
+    if (rem) style.setProperty('font-size', rem)
+  }
+  for (const prop of ['color', 'background-color']) {
+    if (style.getPropertyValue(prop) && style.getPropertyPriority(prop) !== 'important') style.removeProperty(prop)
+  }
+  // background 简写里带图片的保留（花边、底纹图），只有纯色的才去掉
+  const bg = style.getPropertyValue('background-image')
+  if ((!bg || bg === 'none' || bg === 'initial') && style.getPropertyPriority('background-color') !== 'important') style.removeProperty('background')
+}
+const overrideRules = rules => {
+  for (const rule of rules) {
+    if (rule.style) overrideDeclarations(rule.style)
+    if (rule.cssRules) overrideRules(rule.cssRules)
+  }
+}
+const overrideBookStyles = doc => {
+  if (!prefs.overrideStyles) return
+  const t0 = performance.now()
+  for (const sheet of doc.styleSheets) {
+    try { overrideRules(sheet.cssRules) } catch {} // 跨源样式表读不到规则，跳过
+  }
+  for (const el of doc.querySelectorAll('[style]')) overrideDeclarations(el.style)
+  for (const el of doc.querySelectorAll('font[color], [bgcolor]')) { el.removeAttribute('color'); el.removeAttribute('bgcolor') }
+  perf('overrideStyles', t0)
+}
+
+// TXT 转出的 FB2（TextBook.swift）：长章节切出的续块不带标题，id 以 leaf-cont- 开头，不进目录
+const dropContinuations = book => {
+  const skip = new Set()
+  for (let i = 0; ; i++) {
+    const index = book.resolveHref?.(`#leaf-cont-${i}`)?.index
+    if (index == null) break
+    skip.add(index)
+  }
+  if (skip.size) book.toc = book.toc?.filter(item => !skip.has(Number(item.href)))
+}
+
 // 标记深灰到纯黑的字，深色模式下由 bookCSS 改成系统前景色；浅色模式规则不生效，原书颜色不变。
 // 只认接近无彩色的：书里用来强调的红、蓝等颜色保留
 // 先全部读完再统一写：边读边写会让每次 getComputedStyle 都重算一遍样式
@@ -248,9 +299,10 @@ globalThis.leaf = {
   // 设置里清除了阅读记录：内存里的速度样本也归零，否则下次翻页写回 localStorage
   resetSpeed() { speed = { bytes: 0, minutes: 0 }; store.set('leaf.readingSpeed', speed); if (lastLocation) renderProgress() },
   setPrefs(next) {
-    const reopen = view.book && next.writing && next.writing !== prefs.writing
+    const reopen = view.book && ((next.writing && next.writing !== prefs.writing)
+      || ('overrideStyles' in next && next.overrideStyles !== prefs.overrideStyles))
     prefs = { ...prefs, ...next }
-    // 排版方向只在章节加载时生效（foliate 据此定分页方向），改了就让 Swift 带着当前位置重开页面
+    // 排版方向和原书样式让位都只在章节加载时生效（foliate 据前者定分页方向），改了就让 Swift 带着当前位置重开页面
     if (reopen) return post({ type: 'reopen' })
     applyStyles()
   },
@@ -958,6 +1010,7 @@ try {
   const opened = await makeBook(file)
   if (opened instanceof EPUB) await checkEPUB(opened)
   if (format === 'cbz') opened.metadata.title = query.get('title') // 漫画没有元数据，foliate 拿文件名当标题
+  if (format === 'fb2') dropContinuations(opened)
   chunkSections(opened)
   await view.open(opened)
   const { book } = view
@@ -971,6 +1024,7 @@ try {
     // 章节加载后才知道原书是不是竖排：版心和分栏要按竖排重设；进度滑杆跟着阅读方向
     applyLayout()
     scrub.style.direction = leftIsNext() ? 'rtl' : 'ltr'
+    overrideBookStyles(e.detail.doc)
     markCJK(e.detail.doc)
     markDarkText(e.detail.doc)
     capHeadings(e.detail.doc)

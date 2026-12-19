@@ -174,6 +174,8 @@ struct ReaderPrefs: Equatable, Encodable {
     let paragraphSpacing: String
     let letterSpacing: String
     let writing: String
+    /// 原书写死的字号和颜色让位给 Leaf 的设置（app.js overrideBookStyles）
+    let overrideStyles: Bool
     /// 界面语言，网页层据此选文案；取 app 实际用的本地化，不是系统首选
     let lang: String
 
@@ -231,6 +233,10 @@ final class ReaderSettings {
     var writing: WritingMode {
         didSet { defaults.set(writing.rawValue, forKey: "writing") }
     }
+    /// 我的设置优先：原书用 px、pt 写死的字号跟着字号设置走，原书的文字颜色和底色让位给主题。默认开
+    var overrideStyles: Bool {
+        didSet { defaults.set(overrideStyles, forKey: "overrideStyles") }
+    }
     /// 自定义排版预设，内置四套在 `Preset.builtins`
     var customPresets: [Preset] {
         didSet { defaults.set(try? JSONEncoder().encode(customPresets), forKey: "presets") }
@@ -267,6 +273,7 @@ final class ReaderSettings {
         paragraphSpacing = ParagraphSpacing(rawValue: defaults.string(forKey: "paragraphSpacing") ?? "") ?? .original
         letterSpacing = LetterSpacing(rawValue: defaults.string(forKey: "letterSpacing") ?? "") ?? .standard
         writing = WritingMode(rawValue: defaults.string(forKey: "writing") ?? "") ?? .book
+        overrideStyles = defaults.object(forKey: "overrideStyles") == nil ? true : defaults.bool(forKey: "overrideStyles")
         customPresets = defaults.data(forKey: "presets").flatMap { try? JSONDecoder().decode([Preset].self, from: $0) } ?? []
         uiLanguage = defaults.string(forKey: "uiLanguage") ?? ""
     }
@@ -286,7 +293,7 @@ final class ReaderSettings {
             fontScale: Double(zoomPercent) / 100, lineHeight: lineSpacing.rawValue, font: font,
             margin: margin.rawValue, maxWidth: textWidth.rawValue, columns: columns.rawValue, theme: theme.rawValue,
             weight: weight, align: align.rawValue, paragraphSpacing: paragraphSpacing.rawValue, letterSpacing: letterSpacing.rawValue,
-            writing: writing.rawValue,
+            writing: writing.rawValue, overrideStyles: overrideStyles,
             lang: Bundle.main.preferredLocalizations.first ?? "en"
         )
     }

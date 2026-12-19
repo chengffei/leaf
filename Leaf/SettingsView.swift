@@ -68,6 +68,11 @@ private struct ReadingSettings: View {
                         Stepper("Weight", value: $settings.weight, in: ReaderSettings.weightRange).labelsHidden()
                     }
                 }
+                // 改动会重开当前页：改写原书样式表只在章节加载时做
+                Toggle(isOn: $settings.overrideStyles) {
+                    Text("Override the Book’s Styles")
+                    Text("Sizes the book fixes in pixels follow your size, and its text and background colors give way to the theme.")
+                }
             }
             Section("Spacing") {
                 menu("Line Spacing", $settings.lineSpacing, LineSpacing.allCases)
