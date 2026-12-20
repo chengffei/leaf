@@ -82,7 +82,7 @@ brew trust chengffei/tap
 brew install --cask leaf
 ```
 
-需要 macOS 15 或以上版本。
+需要 macOS 15 或以上版本。[Leaf.dmg](https://github.com/chengffei/leaf/releases/latest/download/Leaf.dmg) 是通用版，Apple 晶片和 Intel 都能用；只用 Apple 晶片可以下載更小的 [Leaf-AppleSilicon.dmg](https://github.com/chengffei/leaf/releases/latest/download/Leaf-AppleSilicon.dmg)。
 
 ## 快速鍵
 

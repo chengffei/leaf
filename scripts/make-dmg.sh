@@ -1,17 +1,23 @@
 #!/bin/sh
 # 打 DMG：定制窗口（背景图上画安装与首次打开指引）+ Leaf.app + Applications 快捷方式。
+# 每次出两份：Leaf-<版本>.dmg 是通用版（Apple 芯片加 Intel，发布时传成 Leaf.dmg，下载链接和 Homebrew 都指向它），
+# Leaf-<版本>-AppleSilicon.dmg 只含 arm64，更小（发布时传成 Leaf-AppleSilicon.dmg）。
 # 默认输出到 ~/Downloads。首次运行时系统可能询问是否允许控制「访达」，需允许。
 set -e
 cd "$(dirname "$0")/.."
+DEST="${1:-$HOME/Downloads}"
 
+make_dmg() {
+ARCHS="$1"
+SUFFIX="$2"
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcodebuild \
   -project Leaf.xcodeproj -scheme Leaf -configuration Release \
-  -derivedDataPath .build/DerivedData build -quiet 2>/dev/null
+  -derivedDataPath .build/DerivedData ARCHS="$ARCHS" ONLY_ACTIVE_ARCH=NO build -quiet 2>/dev/null
 
 APP=.build/DerivedData/Build/Products/Release/Leaf.app
 VERSION=$(plutil -extract CFBundleShortVersionString raw "$APP/Contents/Info.plist")
 VOLNAME="Leaf $VERSION"
-OUT="${1:-$HOME/Downloads}/Leaf-$VERSION.dmg"
+OUT="$DEST/Leaf-$VERSION$SUFFIX.dmg"
 WORK=.build/dmg
 RW="$WORK/rw.dmg"
 
@@ -60,3 +66,7 @@ rm -rf "$WORK"
 /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister \
   -u "$APP" 2>/dev/null || true
 echo "$OUT"
+}
+
+make_dmg "arm64 x86_64" ""
+make_dmg "arm64" "-AppleSilicon"

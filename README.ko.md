@@ -82,7 +82,7 @@ brew trust chengffei/tap
 brew install --cask leaf
 ```
 
-macOS 15 이상이 필요합니다.
+macOS 15 이상이 필요합니다. [Leaf.dmg](https://github.com/chengffei/leaf/releases/latest/download/Leaf.dmg)는 Apple 실리콘과 Intel 모두에서 실행됩니다. Apple 실리콘 전용의 더 작은 버전은 [Leaf-AppleSilicon.dmg](https://github.com/chengffei/leaf/releases/latest/download/Leaf-AppleSilicon.dmg)입니다.
 
 ## 단축키
 

@@ -9,7 +9,7 @@ Leaf is built with SwiftUI and WebKit and uses foliate-js to parse and paginate 
 - Formats: EPUB, MOBI, AZW3 (DRM-free), PDF, FB2 and FBZ, CBZ comics, TXT
 - TXT: encoding detected automatically (UTF-8, UTF-16, GBK/GB18030, Big5); chapter headings such as 第一章, 第一回 or Chapter 1 become the contents; hard-wrapped lines are joined; nothing is written to disk
 - PDF: shown as its original pages (PDFKit) with contents from the PDF outline, find, zoom, themes and go to page; typography settings do not apply
-- Platform: macOS 15 or later; universal app for Apple silicon and Intel Macs
+- Platform: macOS 15 or later; Leaf.dmg is universal (Apple silicon and Intel), Leaf-AppleSilicon.dmg is a smaller Apple silicon only build
 - Price: free; source code under the GPL-3.0
 - Download: about 5 MB DMG
 - Reading position: remembered per book, identified by file content (survives renaming or moving)

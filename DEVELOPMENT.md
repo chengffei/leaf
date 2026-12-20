@@ -9,7 +9,7 @@ Leaf 的定位是**快捷打开的纯阅读器**：双击打开 → 读 → 关�
 ```sh
 xcodegen generate
 ./scripts/install.sh   # Release 构建 → /Applications/Leaf.app（Leaf 正在运行时会拒绝）
-./scripts/make-dmg.sh  # 打 DMG，默认输出到 ~/Downloads/Leaf-<版本>.dmg
+./scripts/make-dmg.sh  # 打两份 DMG，默认输出到 ~/Downloads：Leaf-<版本>.dmg 通用版（发布时传成 Leaf.dmg），Leaf-<版本>-AppleSilicon.dmg 只含 arm64
 ```
 
 只编译调试版：
@@ -78,6 +78,7 @@ xcodebuild -project Leaf.xcodeproj -scheme Leaf -configuration Debug \
 - **窗口位置**：`WindowChrome` 挂上窗口时先同步读出 `bookWindowFrame`，下一轮主循环再套用并注册 didMove / didResize / didEndLiveResize 监听；先注册会把 SwiftUI 摆放时的默认尺寸存回去。已有书窗口时只沿用大小，位置交给系统错开
 - **默认打开方式**：EPUB、PDF 登记的是 Alternate，装着「图书」「预览」的 Mac 上双击不进 Leaf。第一次在 Leaf 里读 EPUB 时底部提示一次（`DefaultReader`），点了调 `NSWorkspace.setDefaultApplication`，系统会弹确认。Debug 构建加启动参数 `-LeafForceDefaultPrompt YES` 可强制显示
 - **GUI 测试会写真实数据**：Debug 版和正式版同一个 bundle id，共用偏好和 WebKit 数据。测清除阅读记录前要备份偏好（`defaults export <容器 plist>`）和 `Library/WebKit/WebsiteData`
+- **别从 /private/tmp 下运行测试副本**：把 .app 拷到临时目录再开，窗口出来但书页全空（标题停在文件名），拷到 `.build/` 下就正常，不是代码问题（12-21 测通用版时踩到）
 - 下载的测试书可能不完整：先 `unzip -t`（EPUB）或检查 PDB 末记录偏移（MOBI/AZW3），再怀疑代码。
 
 ## 测试书

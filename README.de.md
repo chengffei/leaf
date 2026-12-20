@@ -82,7 +82,7 @@ brew trust chengffei/tap
 brew install --cask leaf
 ```
 
-Erfordert macOS 15 oder neuer.
+Erfordert macOS 15 oder neuer. [Leaf.dmg](https://github.com/chengffei/leaf/releases/latest/download/Leaf.dmg) läuft auf Apple Silicon und Intel; [Leaf-AppleSilicon.dmg](https://github.com/chengffei/leaf/releases/latest/download/Leaf-AppleSilicon.dmg) ist eine kleinere Version nur für Apple Silicon.
 
 ## Tastaturkurzbefehle
 
