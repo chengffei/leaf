@@ -64,7 +64,7 @@ xcodebuild -project Leaf.xcodeproj -scheme Leaf -configuration Debug \
 - **右键菜单**：`WKWebView.willOpenMenu` 里按 identifier 后缀（`Copy` / `LookUp` / `Translate`）筛系统项，其余换成自己的；系统会再追加「服务」子菜单，拦不掉。打开设置窗口只能用 SwiftUI 环境里的 `openSettings`（`BookWindow` 塞进 `ReaderModel`），`NSApp.sendAction(showSettingsWindow:)` 在 macOS 15 上无效。
 - **进度指示**：foliate 的 `relocate` 带 `location`（1 位置 = 1500 字节）和 `time`（按固定 1600 字节/分钟算）。Leaf 把 `time` 换回剩余字节，再除以本人速度：每次亲手翻页（`turn()`）记时刻与字节位置，下一次 relocate 时把间隔（2 秒到 5 分钟之内才算）和推进字节累计进样本；样本不足 3 分钟显示「测算中」，超过 120 分钟按半衰减淡出旧样本。
 - **查找**：`view.search()` 是异步生成器，整本逐节扫；第一处命中立刻跳转，结果每 150 毫秒批量回传给面板，只推新增的那段（`offset` 起），跳到第几处只推序号；最多 500 处（与 PDF 一致），满了就停扫，计数显示「500+」。常用字一搜上万处，整表重推曾让每次回传卡住主线程约 0.5 秒。换关键词时用 run 计数器作废旧搜索。输入框是原生的（面板查找页），网页里不再有查找条。
-- **大章节分块**：WebKit 多栏排版耗时随章节体积线性增长（1.2MB 单章开书约 3 秒）。`chunks.js` 只改书对象：`sections` 换成虚拟章节，`resolveHref` / `resolveCFI` 先按原章节解析再定位到块，foliate 不打补丁。块外节点不删，元素清空、去掉属性并挪到页面外，文本置空，所以 DOM 路径与原章节一致，CFI 照旧按原章节生成，老进度直接可用。占位别用 `display: none`（矩形在原点，会被 foliate 算进第一页的可见范围），也别用原位零高块（会被算进最后一页）；两种都会让章节名标错。目录片段落在块外时，占位里留同 id 的空 `span`，目录进度才能按文档顺序比较。代价：块边界强制换页，上一块末页可能半页留白。MOBI / AZW3 和固定版式不切
+- **大章节分块**：WebKit 多栏排版耗时随章节体积线性增长（1.2MB 单章开书约 3 秒）。`chunks.js` 只改书对象：`sections` 换成虚拟章节，`resolveHref` / `resolveCFI` 先按原章节解析再定位到块，foliate 不打补丁。块外节点不删，元素清空、去掉属性并挪到页面外，文本置空，所以 DOM 路径与原章节一致，CFI 照旧按原章节生成，老进度直接可用。占位别用 `display: none`（矩形在原点，会被 foliate 算进第一页的可见范围），也别用原位零高块（会被算进最后一页）；两种都会让章节名标错。占位用 `position: fixed` 挪出去，别用 `absolute`：absolute 的占位仍在多栏排版里，一块里有上万个时光排它们就要两秒多（fixed 约 0.15 秒）。切分单位默认是正文容器的直接子节点；某个子节点比一整块还大、又是 div、section、p、span 这类包装元素时往里展开，拿它的子节点当单位（`SPLITTABLE`；表格、有序列表、ruby 不展开），所以「标题之外全文包在一个 div 里、靠 `<br>` 分行」的书（青空文庫转出的 EPUB 常见）也切得开。展开后的包装元素在它跨到的每一块里都留着外壳。块边界尽量落在 `<br>`、块级元素或包装元素的边上，等不到就在超出半块时硬切。哪个节点落在哪一块每次现算、不落盘，所以切法改了不影响存下的 CFI。回归办法：无头 WKWebView 里新旧 chunks.js 对同一本书各切一遍，比各块文字拼接是否等于原章节、原章节上取样的 CFI 在新分块里能否解析回同一段文字（12-21 用过，脚本没进仓库，思路记在这里）。目录片段落在块外时，占位里留同 id 的空 `span`，目录进度才能按文档顺序比较。代价：块边界强制换页，上一块末页可能半页留白。MOBI / AZW3 和固定版式不切
 - **跳转**：`⌘L` 弹网页小条（右下角，避开左侧面板），数字不超过 100 当百分比，更大当位置号；状态行悬停出现 `<input type=range>` 滑杆，`change` 时 `goToFraction`。两者都压一条「返回」。
 - **图片放大**：书页 `dblclick` 命中 `<img>` 或 `<svg><image>`（封面常用）就把 blob 地址放进宿主页的 `#lightbox`；网格单元高度不定，图片尺寸要用 `vw` / `vh` 限制。
 - **GUI 测试与中文输入法**：`keystroke` 打英文会被拼音输入法截住（候选条一出，Enter / Esc 都归它）。给输入框赋值用 `scripts/ax.swift settext <文本>`，弹出菜单用 `popup <序号> <菜单项>`。
@@ -83,4 +83,4 @@ xcodebuild -project Leaf.xcodeproj -scheme Leaf -configuration Debug \
 
 ## 测试书
 
-`TestBooks/` 收录 Project Gutenberg 的公有领域书籍：《爱丽丝梦游仙境》的 EPUB / AZW3 / MOBI 三种格式，以及《紅樓夢》EPUB（中文排版）。
+`TestBooks/` 收录 Project Gutenberg 的公有领域书籍：《爱丽丝梦游仙境》的 EPUB / AZW3 / MOBI 三种格式，以及《紅樓夢》EPUB（中文排版）。另有青空文庫《吾輩は猫である》自造的三本：`neko-horizontal`、`neko-vertical`（横排、竖排，带 ruby，全书一个 1.5MB 的章节），`neko-aozora`（同一文本，正文全在一个 `div` 里靠 `<br>` 分行，测大章节分块往里展开）。
