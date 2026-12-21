@@ -122,5 +122,6 @@
  "Quits when you close it": "Quitte à la fermeture",
  "Close the last window and Leaf quits. No ⌘Q, nothing left in the Dock.": "Fermez la dernière fenêtre et Leaf quitte. Pas de ⌘Q, rien dans le Dock.",
  "Opens in about a second": "S’ouvre en une seconde",
- "Native SwiftUI, about 5 MB. Real menus, shortcuts, Look Up and Translate.": "SwiftUI natif, environ 5 Mo. Vrais menus, raccourcis, Recherche et Traduction."
+ "Native SwiftUI, about 5 MB. Real menus, shortcuts, Look Up and Translate.": "SwiftUI natif, environ 5 Mo. Vrais menus, raccourcis, Recherche et Traduction.",
+ "Calibre’s system requirement rechecked on 21 December 2026 (calibre 9.21).": "Configuration requise de Calibre revérifiée le 21 décembre 2026 (calibre 9.21)."
 }

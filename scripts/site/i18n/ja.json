@@ -122,5 +122,6 @@
  "Quits when you close it": "閉じれば終了",
  "Close the last window and Leaf quits. No ⌘Q, nothing left in the Dock.": "最後のウインドウを閉じれば Leaf は終了します。⌘Q も、Dock に残ることもありません。",
  "Opens in about a second": "約 1 秒で開く",
- "Native SwiftUI, about 5 MB. Real menus, shortcuts, Look Up and Translate.": "ネイティブの SwiftUI、約 5 MB。本物のメニュー、ショートカット、調べる、翻訳。"
+ "Native SwiftUI, about 5 MB. Real menus, shortcuts, Look Up and Translate.": "ネイティブの SwiftUI、約 5 MB。本物のメニュー、ショートカット、調べる、翻訳。",
+ "Calibre’s system requirement rechecked on 21 December 2026 (calibre 9.21).": "Calibre のシステム要件は 2026年12月21日に再確認しました（calibre 9.21）。"
 }

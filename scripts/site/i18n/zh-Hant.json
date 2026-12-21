@@ -122,5 +122,6 @@
  "Quits when you close it": "關窗即結束",
  "Close the last window and Leaf quits. No ⌘Q, nothing left in the Dock.": "關掉最後一個視窗，Leaf 就結束。不必 ⌘Q，Dock 裡不留著。",
  "Opens in about a second": "約一秒打開",
- "Native SwiftUI, about 5 MB. Real menus, shortcuts, Look Up and Translate.": "原生 SwiftUI，約 5 MB。系統選單、快速鍵、查詢與翻譯都是 Mac 原生。"
+ "Native SwiftUI, about 5 MB. Real menus, shortcuts, Look Up and Translate.": "原生 SwiftUI，約 5 MB。系統選單、快速鍵、查詢與翻譯都是 Mac 原生。",
+ "Calibre’s system requirement rechecked on 21 December 2026 (calibre 9.21).": "Calibre 的系統需求於 2026 年 12 月 21 日重新核對（calibre 9.21）。"
 }
