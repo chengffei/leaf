@@ -60,6 +60,19 @@ struct BookWindow: View {
             // 标题隐藏后工具栏会向左收拢，用弹性间隔把 Aa 推回右上角
             if #available(macOS 26.0, *) { ToolbarSpacer(.flexible) }
             if !book.isPDF {
+                // 朗读：开始、暂停、继续是同一个按钮；念着或暂停着时旁边多一个停止
+                if model.speechState != .stopped {
+                    ToolbarItem(placement: .primaryAction) {
+                        Button { model.stopReadAloud() } label: { Image(systemName: "stop.fill") }
+                            .help("Stop Reading")
+                    }
+                }
+                ToolbarItem(placement: .primaryAction) {
+                    Button { model.toggleReadAloud() } label: {
+                        Image(systemName: model.speechState == .playing ? "pause.fill" : model.speechState == .paused ? "play.fill" : "speaker.wave.2")
+                    }
+                    .help(model.speechState == .playing ? "Pause Reading ⇧⌘R" : model.speechState == .paused ? "Continue Reading ⇧⌘R" : "Read Aloud ⇧⌘R")
+                }
                 ToolbarItem(placement: .primaryAction) {
                     Button { model.toggleBookmark() } label: {
                         Image(systemName: model.isBookmarked ? "bookmark.fill" : "bookmark")
@@ -555,6 +568,16 @@ struct ReaderCommands: Commands {
             }
             .keyboardShortcut("t")
             .disabled(reader == nil)
+            Divider()
+            // 朗读：系统语音，从当前页念起；Esc 也能停
+            Button(reader?.speechState == .playing ? "Pause Reading" : reader?.speechState == .paused ? "Continue Reading" : "Read Aloud") {
+                reader?.toggleReadAloud()
+            }
+            .keyboardShortcut("r", modifiers: [.command, .shift])
+            .disabled(reader == nil || reader?.isPDF == true)
+            Button("Stop Reading") { reader?.stopReadAloud() }
+                .disabled(reader == nil || reader?.speechState == .stopped)
+            Divider()
         }
         // 跳转（目录、书内链接、脚注「前往」）之后回到原处；快捷键与 Safari、Books 一致
         CommandMenu("Go") {

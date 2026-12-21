@@ -1,4 +1,5 @@
 import Observation
+import OSLog
 import SwiftUI
 import UniformTypeIdentifiers
 import WebKit
@@ -63,6 +64,14 @@ final class ReaderModel {
     var isBookmarked = false
     var canGoBack = false
     var canGoForward = false
+    /// 朗读状态，页面说了算（leaf.readAloud），这里只照着换按钮和菜单的字
+    private(set) var speechState = ReadAloud.State.stopped
+    @ObservationIgnored private lazy var readAloud: ReadAloud = {
+        let speaker = ReadAloud()
+        speaker.onStart = { [weak self] id in self?.call("leaf.readAloud.didStart('\(id)')") }
+        speaker.onFinish = { [weak self] id in self?.call("leaf.readAloud.didFinish('\(id)')") }
+        return speaker
+    }()
     var hoversTop = false // 鼠标在窗口顶部，用来浮现红绿灯与工具栏
     var showsTypography = false // 工具栏 Aa 弹层
     @ObservationIgnored weak var webView: WKWebView?
@@ -278,6 +287,38 @@ final class ReaderModel {
 
     /// ⌃⌘D 或选区小条上的「查词」：让页面回报选中的词和位置，再弹系统词典
     func lookUp() { if !isPDF { call("leaf.lookUpSelection()") } }
+
+    // MARK: 朗读
+
+    /// 没在念就从当前页开始，在念就暂停，暂停着就继续
+    func toggleReadAloud() { if !isPDF { call("leaf.readAloud.toggle()") } }
+    func stopReadAloud() { if !isPDF { call("leaf.readAloud.stop()") } }
+
+    /// 页面发来的朗读消息：要念的句子、暂停继续、状态变化
+    func handleSpeech(_ body: [String: Any]) {
+        switch body["action"] as? String {
+        case "speak":
+            guard let id = body["id"] as? String, let text = body["text"] as? String, !text.isEmpty else { return }
+            readAloud.speak(id: id, text: text, language: body["lang"] as? String ?? "")
+        case "flush": readAloud.flush()
+        case "pause": readAloud.pause()
+        case "resume": readAloud.resume()
+        case "state":
+            let state = ReadAloud.State(rawValue: body["state"] as? String ?? "") ?? .stopped
+            if speechState != state { speechState = state }
+            #if DEBUG
+            Logger(subsystem: "com.chengffei.leaf", category: "reader").info("speech state \(state.rawValue, privacy: .public)")
+            #endif
+        default: break
+        }
+    }
+
+    /// 页面要重开、窗口要关：页面那头的状态没了，这头立刻住口
+    func resetSpeech() {
+        guard speechState != .stopped else { return }
+        readAloud.flush()
+        speechState = .stopped
+    }
 
     func setChromeVisible(_ visible: Bool) { if !isPDF { call("leaf.setChromeVisible(\(visible))") } }
 

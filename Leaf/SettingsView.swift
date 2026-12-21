@@ -87,6 +87,23 @@ private struct ReadingSettings: View {
                 menu("Text Width", $settings.textWidth, TextWidth.allCases)
                 menu("Columns", $settings.columns, Columns.allCases)
             }
+            Section("Read Aloud") {
+                // 和系统设置里的语速滑杆一个样：龟兔两头，不标倍数（AVSpeech 的 rate 不是线性倍速）
+                LabeledContent {
+                    Slider(value: $settings.speechRate, in: ReadAloud.rateRange) {
+                        Text("Speaking Rate")
+                    } minimumValueLabel: {
+                        Image(systemName: "tortoise")
+                    } maximumValueLabel: {
+                        Image(systemName: "hare")
+                    }
+                    .labelsHidden()
+                    .frame(width: 220)
+                } label: {
+                    Text("Speaking Rate")
+                    Text("Uses the system voice for the book’s language.")
+                }
+            }
         }
         .formStyle(.grouped)
         // 高度固定、内容滚动：按内容撑开会高过小屏，底部被 Dock 盖住

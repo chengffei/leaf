@@ -55,6 +55,7 @@ struct ReaderView: NSViewRepresentable {
     }
 
     static func dismantleNSView(_ webView: WKWebView, coordinator: Coordinator) {
+        coordinator.stopSpeech() // 关窗就住口
         webView.configuration.userContentController.removeAllScriptMessageHandlers()
     }
 
@@ -79,6 +80,8 @@ struct ReaderView: NSViewRepresentable {
         }
 
         @objc private func annotationsDeleted(_ note: Notification) { model.annotationsDeleted() }
+
+        func stopSpeech() { model.resetSpeech() }
 
         private static let decoder: JSONDecoder = { let d = JSONDecoder(); d.dateDecodingStrategy = .iso8601; return d }()
         private func annotation(from body: [String: Any]) -> Annotation? {
@@ -162,12 +165,17 @@ struct ReaderView: NSViewRepresentable {
                 #if DEBUG
                 let seed = UserDefaults.standard.integer(forKey: "LeafDebugSeed")
                 if seed > 0 { model.webView?.evaluateJavaScript("leaf.debugSeed(\(seed), \(seed / 10))", completionHandler: nil) }
+                // 测试用：开书就朗读，不必点按钮
+                if UserDefaults.standard.bool(forKey: "LeafDebugReadAloud") { model.toggleReadAloud() }
                 #endif
+            case "speech":
+                model.handleSpeech(body)
             case "perf":
                 log.info("perf \(String(describing: body), privacy: .public)")
             case "reopen":
                 // 排版方向改了：foliate 只在章节加载时判断竖排，整页重开，位置用刚存的
                 guard let webView = model.webView, let prefs = applied else { return }
+                model.resetSpeech()
                 webView.load(URLRequest(url: ReaderView.pageURL(book: book, prefs: prefs)))
             case "styled":
                 log.info("styled \(String(describing: body), privacy: .public)")
@@ -213,7 +221,11 @@ final class ReaderWebView: WKWebView {
             .separator(),
             ClosureMenuItem(String(localized: model.showsTOC && model.panelTab == .toc ? "Hide Contents" : "Show Contents"), key: "t") { model.toggleTOC() },
             ClosureMenuItem(String(localized: "Find…"), key: "f") { model.find() },
+            ClosureMenuItem(model.speechState == .playing ? String(localized: "Pause Reading") : model.speechState == .paused ? String(localized: "Continue Reading") : String(localized: "Read Aloud")) { model.toggleReadAloud() },
         ]
+        if model.speechState != .stopped {
+            items.append(ClosureMenuItem(String(localized: "Stop Reading")) { model.stopReadAloud() })
+        }
         if model.canGoBack {
             items.append(ClosureMenuItem(String(localized: "Back"), key: "[") { model.goBack() })
         }

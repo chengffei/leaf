@@ -237,6 +237,10 @@ final class ReaderSettings {
     var overrideStyles: Bool {
         didSet { defaults.set(overrideStyles, forKey: "overrideStyles") }
     }
+    /// 朗读语速，AVSpeechUtterance 的 rate（0.5 是系统默认语速）。只在 Swift 这头用，不推给页面
+    var speechRate: Double {
+        didSet { defaults.set(speechRate, forKey: "speechRate") }
+    }
     /// 自定义排版预设，内置四套在 `Preset.builtins`
     var customPresets: [Preset] {
         didSet { defaults.set(try? JSONEncoder().encode(customPresets), forKey: "presets") }
@@ -274,6 +278,8 @@ final class ReaderSettings {
         letterSpacing = LetterSpacing(rawValue: defaults.string(forKey: "letterSpacing") ?? "") ?? .standard
         writing = WritingMode(rawValue: defaults.string(forKey: "writing") ?? "") ?? .book
         overrideStyles = defaults.object(forKey: "overrideStyles") == nil ? true : defaults.bool(forKey: "overrideStyles")
+        let rate = defaults.double(forKey: "speechRate")
+        speechRate = ReadAloud.rateRange.contains(rate) ? rate : ReadAloud.defaultRate
         customPresets = defaults.data(forKey: "presets").flatMap { try? JSONDecoder().decode([Preset].self, from: $0) } ?? []
         uiLanguage = defaults.string(forKey: "uiLanguage") ?? ""
     }

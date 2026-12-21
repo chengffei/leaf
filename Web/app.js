@@ -5,6 +5,7 @@ import { Overlayer } from './foliate/overlayer.js'
 import * as CFI from './foliate/epubcfi.js'
 import { STRINGS } from './strings.js'
 import { chunkSections } from './chunks.js'
+import { makeReadAloud, SPEAK_KEY } from './readaloud.js'
 
 const $ = s => document.querySelector(s)
 const post = msg => window.webkit?.messageHandlers?.leaf?.postMessage(msg)
@@ -283,6 +284,9 @@ const titleOf = x => !x ? '' : typeof x === 'string' ? x : Object.values(x)[0] ?
 
 const view = document.createElement('foliate-view')
 document.body.prepend(view)
+// 朗读：分句、高亮、翻页在 readaloud.js，发声在 Swift（ReadAloud.swift）
+// 念到的那句：蓝色；墨水屏主题只有灰阶
+const readAloud = makeReadAloud({ view, post, perf, color: () => effectiveTheme() === 'eink' ? '#6e6e6e' : '#0a84ff' })
 
 // 目录交给原生侧栏：嵌套树压平成带缩进层级的列表
 const flatTOC = (items, depth = 0, out = []) => {
@@ -306,8 +310,8 @@ globalThis.leaf = {
     if (reopen) return post({ type: 'reopen' })
     applyStyles()
   },
-  back() { view.history.back() },
-  forward() { view.history.forward() },
+  back() { readAloud.userMoved(); view.history.back() },
+  forward() { readAloud.userMoved(); view.history.forward() },
   prev() { turn(() => view.goLeft()) },
   next() { turn(() => view.goRight()) },
   search(query) { runFind(query) },
@@ -321,6 +325,7 @@ globalThis.leaf = {
   lookUpSelection() { lookUpSelection() },
   // 红绿灯与工具栏浮现时，右上角的书签角标让位
   setChromeVisible(visible) { $('#bookmark').classList.toggle('dim', visible) },
+  readAloud,
   // 性能测试用（Debug 构建，启动参数 -LeafDebugSeed N）：全书搜「的」或「the」，每隔几处取一条做成高亮，前 b 条再各加一条书签
   async debugSeed(n, b) {
     const t0 = performance.now()
@@ -363,6 +368,7 @@ const turn = go => {
   pagesSinceJump++
   updateBack()
   lastTurn = { at: Date.now(), bytes: bytesAt(lastLocation) } // 给阅读速度采样
+  readAloud.userMoved()
   go()
 }
 const onKey = e => {
@@ -374,6 +380,7 @@ const onKey = e => {
   if (k === 'Escape' && !$('#sel').hidden) return closeSel()
   if (e.target.closest?.('#goto, #annot')) return // 跳转框、笔记框里打字不翻页
   if (k === 'Escape' && !$('#goto').hidden) return closeGoTo()
+  if (k === 'Escape' && readAloud.active) return readAloud.stop()
   if (k === 'Escape') return post({ type: 'closeTOC' })
   if (k === 't') return post({ type: 'toggleTOC' })
   if (k === 'ArrowLeft') turn(pageLeft)
@@ -441,7 +448,8 @@ const listen = target => {
     clearTimeout(pendingTurn) // 双击的第二下：选词，不翻页（选中后下面的选区判断会先 return）
     if (e.button !== 0 || e.target.closest?.(`a, img, image, ${CHROME}`)) return
     if (!e.target.ownerDocument.getSelection()?.isCollapsed) return
-    if (currentContent(e.target.ownerDocument)?.overlayer?.hitTest(e)[0]) return // 点在高亮上：弹卡片，不翻页
+    const hit = currentContent(e.target.ownerDocument)?.overlayer?.hitTest(e)[0]
+    if (hit && hit !== SPEAK_KEY) return // 点在高亮上：弹卡片，不翻页（朗读的那句不算）
     const { x, y } = windowPoint(e)
     if (Math.hypot(x - lastPoint.x, y - lastPoint.y) > 4) return
     if (dismissing || e.detail > 1) return
@@ -540,6 +548,7 @@ let backLabel = null, pagesSinceJump = 0
 const jumpTo = href => {
   backLabel = view.lastLocation?.tocItem?.label?.trim() || t('where you were')
   pagesSinceJump = 0
+  readAloud.userMoved()
   return view.goTo(href).catch(e => post({ type: 'error', message: String(e) }))
 }
 const updateBack = () => {
@@ -550,6 +559,7 @@ const updateBack = () => {
 }
 $('#back').addEventListener('click', () => {
   backLabel = null
+  readAloud.userMoved()
   view.history.back()
 })
 // ---- 查找：输入框和结果列表在原生面板里，这里只管搜、画高亮、跳 ----
@@ -608,6 +618,7 @@ const goToFindResult = i => {
   if (!n) return
   find.index = ((i % n) + n) % n
   postFind(find.run && find.index >= 0 ? 'done' : 'idle')
+  readAloud.userMoved()
   view.goTo(find.results[find.index].cfi).catch(e => post({ type: 'error', message: String(e) }))
 }
 const stepFind = step => goToFindResult(find.index + step)
@@ -628,6 +639,7 @@ const closeGoTo = () => {
 const jumpToFraction = f => {
   backLabel = view.lastLocation?.tocItem?.label?.trim() || t('where you were')
   pagesSinceJump = 0
+  readAloud.userMoved()
   return view.goToFraction(Math.min(Math.max(f, 0), 1)).catch(e => post({ type: 'error', message: String(e) }))
 }
 $('#goto-input').addEventListener('keydown', e => {
@@ -1041,6 +1053,7 @@ try {
     closeSel()
     if (turnAt) { perf('turn', turnAt); turnAt = 0 }
     updateBookmark()
+    readAloud.relocated()
     post({ type: 'relocate', cfi, fraction, tocHref: tocItem?.href ?? null })
   })
   view.addEventListener('link', e => {
