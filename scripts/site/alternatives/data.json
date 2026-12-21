@@ -352,20 +352,6 @@
     ],
     [
      [
-      "Read aloud",
-      "朗读"
-     ],
-     [
-      "No",
-      "没有"
-     ],
-     [
-      "Yes",
-      "有"
-     ]
-    ],
-    [
-     [
       "Interface",
       "界面"
      ],
@@ -447,10 +433,6 @@
     [
      "You send books to an e-reader. Calibre’s About page says it supports almost every e-reader.",
      "你要把书传到电子书阅读器上。Calibre 的介绍页说它支持几乎所有电子书阅读器。"
-    ],
-    [
-     "You want books read aloud. Calibre’s viewer can do that; Leaf can’t.",
-     "你想让书朗读出来。Calibre 的阅读器可以，Leaf 不行。"
     ],
     [
      "You manage a large collection and want to search, sort and tag it.",
