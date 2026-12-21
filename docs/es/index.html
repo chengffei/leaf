@@ -231,26 +231,36 @@
   .brand img { width: 28px; height: 28px; }
   .nav-links { display: flex; align-items: center; gap: 20px; font-size: 15px; }
   .nav-links a { color: var(--ink); }
-  .lang-toggle {
-    display: inline-block; text-decoration: none;
-    font: inherit; font-size: 13px; color: var(--muted);
-    background: none; border: 1px solid var(--line); border-radius: 999px;
-    padding: 4px 12px; cursor: pointer;
-  }
-  .lang-toggle:hover { color: var(--ink); border-color: rgba(0,0,0,.18); }
-  /* 语言菜单：<details> 下拉，不靠 JS；当前语言作标题 */
+  /* 语言菜单：<details> 下拉，不靠 JS。按钮和导航文字同色同号，地球图标加细箭头，不加边框 */
   .langs { position: relative; }
   .langs summary { list-style: none; }
   .langs summary::-webkit-details-marker { display: none; }
-  .langs summary::after { content: " ▾"; font-size: 11px; }
-  .langs-menu {
-    position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; min-width: 140px;
-    display: flex; flex-direction: column; padding: 6px;
-    background: #fff; border: 1px solid var(--line); border-radius: 12px;
-    box-shadow: 0 10px 32px rgba(0,0,0,.12);
+  .lang-toggle {
+    display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+    color: var(--ink); font-size: 15px; padding: 4px 6px; margin: 0 -6px; border-radius: 8px;
+    -webkit-user-select: none; user-select: none;
   }
-  .langs-menu a { display: block; padding: 7px 12px; border-radius: 8px; font-size: 14px; white-space: nowrap; }
-  .langs-menu a:hover { background: var(--alt, #f5f5f7); text-decoration: none; }
+  .lang-toggle:hover, .langs[open] .lang-toggle { color: var(--green); }
+  .lang-toggle:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+  .lang-toggle svg { flex: none; }
+  .lang-toggle .chevron { opacity: .55; transition: transform .2s ease; }
+  .langs[open] .chevron { transform: rotate(180deg); }
+  .langs-menu {
+    position: absolute; right: -6px; top: calc(100% + 10px); z-index: 20; min-width: 168px;
+    display: flex; flex-direction: column; padding: 6px;
+    background: rgba(255,255,255,.88); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+    border: .5px solid rgba(0,0,0,.08); border-radius: 14px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.12), 0 2px 6px rgba(0,0,0,.04);
+    animation: langs-in .14s ease-out;
+  }
+  @keyframes langs-in { from { opacity: 0; transform: translateY(-4px); } }
+  .langs-menu a {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 7px 10px; border-radius: 8px; font-size: 14px; color: var(--ink); white-space: nowrap;
+  }
+  .langs-menu a:hover { background: rgba(0,0,0,.05); text-decoration: none; }
+  .langs-menu a[aria-current] { font-weight: 600; }
+  .langs-menu a[aria-current]::after { content: "✓"; color: var(--green); font-weight: 600; }
 
   .hero { text-align: center; padding: 88px 24px 56px; }
   .hero .icon { width: 128px; height: 128px; margin: 0 auto 28px; }
@@ -359,7 +369,7 @@
       <a class="hide-sm" href="#features">Funciones</a>
       <a class="hide-sm" href="#install">Instalar</a>
       <a href="https://github.com/chengffei/leaf">GitHub</a>
-      <details class="langs"><summary class="lang-toggle" aria-label="Language">Español</summary><div class="langs-menu"><a href="../" hreflang="en" lang="en">English</a><a href="../zh/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="../zh-hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="../ja/" hreflang="ja" lang="ja">日本語</a><a href="../ko/" hreflang="ko" lang="ko">한국어</a><a href="../fr/" hreflang="fr" lang="fr">Français</a><a href="../de/" hreflang="de" lang="de">Deutsch</a></div></details>
+      <details class="langs"><summary class="lang-toggle" aria-label="Language"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/></svg><span>Español</span><svg class="chevron" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></summary><div class="langs-menu"><a href="../" hreflang="en" lang="en">English</a><a href="../zh/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="../zh-hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="../ja/" hreflang="ja" lang="ja">日本語</a><a href="../ko/" hreflang="ko" lang="ko">한국어</a><a href="../fr/" hreflang="fr" lang="fr">Français</a><a href="../de/" hreflang="de" lang="de">Deutsch</a><a href="../es/" hreflang="es" lang="es" aria-current="page">Español</a></div></details>
     </div>
   </div>
 </nav>

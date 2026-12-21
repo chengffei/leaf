@@ -141,20 +141,24 @@ def localize(text, lang):
     return re.sub(LANG_SPAN.format("en"), lambda m: table[m.group(1)], text, flags=re.S)
 
 
+GLOBE = ('<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">'
+         '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/></svg>')
+CHEVRON = ('<svg class="chevron" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" '
+           'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg>')
+
+
 def language_menu(current):
-    """导航里的语言菜单：当前语言作标题，展开列出其余七种；不依赖 JS"""
+    """导航里的语言菜单：按钮写当前语言，展开列出全部八种，当前那项打勾；不依赖 JS"""
     links = []
     for lang, page in PAGES.items():
-        if lang == current:
-            continue
-        href = page["base"] and "" or ""
         # 从当前页到目标页的相对路径：根页直接写目录名，子目录页先回上一级
         href = ("../" if PAGES[current]["dir"] else "") + page["dir"]
         if not href:
             href = "./" if not PAGES[current]["dir"] else "../"
-        links.append(f'<a href="{href}" hreflang="{page["html_lang"]}" lang="{page["html_lang"]}">{page["name"]}</a>')
+        mark = ' aria-current="page"' if lang == current else ""
+        links.append(f'<a href="{href}" hreflang="{page["html_lang"]}" lang="{page["html_lang"]}"{mark}>{page["name"]}</a>')
     return ('<details class="langs"><summary class="lang-toggle" aria-label="Language">'
-            f'{PAGES[current]["name"]}</summary><div class="langs-menu">' + "".join(links) + "</div></details>")
+            f'{GLOBE}<span>{PAGES[current]["name"]}</span>{CHEVRON}</summary><div class="langs-menu">' + "".join(links) + "</div></details>")
 
 
 def plain(fragment):
