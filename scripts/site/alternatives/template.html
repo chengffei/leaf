@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="{{HTML_LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{HEAD}}
+{{SITE_STYLE}}
+<style>
+  /* Only what the alternative pages add; everything above is the home page's own CSS. */
+  .alt-hero { padding-bottom: 8px; }
+  .alt-hero .icon { width: 96px; height: 96px; margin: 0 auto 22px; }
+  h1.alt-title {
+    font-size: clamp(30px, 4.8vw, 48px); line-height: 1.14; letter-spacing: -.02em;
+    margin: 0 auto 18px; max-width: 860px; font-weight: 700; text-wrap: balance;
+  }
+  .alt-hero .lead { max-width: 700px; }
+  section.wrap.alt-section { padding-top: 76px; padding-bottom: 0; }
+  .alt-section h2 { font-size: clamp(25px, 3.4vw, 34px); margin-bottom: 26px; text-align: center; }
+  .alt-who { max-width: 760px; margin: 0 auto; font-size: 18px; line-height: 1.7; color: var(--ink); }
+  .alt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .alt-grid .card h3 { margin: 0 0 8px; font-size: 19px; line-height: 1.35; }
+  .alt-grid .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  ul.alt-better { max-width: 760px; margin: 0 auto; padding: 14px 28px 14px 46px; border-radius: 22px; list-style: disc; }
+  ul.alt-better li { margin: 12px 0; font-size: 16.5px; line-height: 1.6; }
+  table.compare { width: 100%; max-width: 920px; margin: 0 auto; }
+  table.compare th, table.compare td {
+    padding: 15px 18px; text-align: left; font-size: 15px; line-height: 1.5; vertical-align: top;
+    color: var(--ink); border-bottom: 1px solid rgba(0, 0, 0, .06);
+  }
+  table.compare tr:last-child td { border-bottom: none; }
+  table.compare td:first-child { color: var(--muted); width: 22%; white-space: normal; }
+  table.compare td:last-child { text-align: left; color: var(--ink); }
+  table.compare th:nth-child(2), table.compare td:nth-child(2) { font-weight: 600; width: 39%; }
+  .alt-note { max-width: 760px; margin: 22px auto 0; text-align: center; color: var(--muted); font-size: 14px; }
+  .alt-cta { text-align: center; }
+  .alt-cta p { max-width: 620px; margin: 0 auto 28px; color: var(--muted); font-size: 18px; }
+  footer.alt-footer { padding: 88px 24px 56px; text-align: center; color: var(--muted); font-size: 14px; background: transparent; border: 0; }
+  footer.alt-footer p { margin: 6px auto; max-width: 760px; }
+  @media (max-width: 820px) {
+    .alt-grid { grid-template-columns: 1fr; }
+    section.wrap.alt-section { padding-top: 56px; }
+    table.compare th, table.compare td { padding: 12px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="{{HOME}}"><img src="{{BASE}}images/favicon.png" width="28" height="28" alt="">{{APP}}</a>
+    <div class="nav-links">
+      <a class="hide-sm" href="{{HOME}}">{{UI_HOME}}</a>
+      <a class="hide-sm" href="{{GITHUB}}">GitHub</a>
+      {{LANG_MENU}}
+    </div>
+  </div>
+</nav>
+
+<main>
+<header class="hero wrap alt-hero">
+  <img class="icon" src="{{BASE}}images/icon-256.png" width="96" height="96" alt="">
+  <p class="eyebrow">{{UI_EYEBROW}}</p>
+  <h1 class="alt-title">{{TITLE}}</h1>
+  <p class="lead">{{LEAD}}</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="{{DOWNLOAD}}">{{UI_DOWNLOAD}}</a>
+    <a class="btn btn-secondary" href="{{HOME}}">{{UI_SEE_ALL}}</a>
+  </div>
+</header>
+
+<section class="wrap alt-section">
+  <h2>{{UI_WHO}}</h2>
+  <p class="alt-who">{{WHO}}</p>
+</section>
+
+<section class="wrap alt-section">
+  <h2>{{UI_TABLE}}</h2>
+  <div class="table-scroll">
+    <table class="compare">
+      <thead><tr><th></th><th>{{APP}}</th><th>{{X}}</th></tr></thead>
+      <tbody>{{ROWS}}</tbody>
+    </table>
+  </div>
+  <p class="alt-note">{{CHECKED}}</p>
+</section>
+
+<section class="wrap alt-section">
+  <h2>{{UI_POINTS}}</h2>
+  <div class="alt-grid">{{POINTS}}</div>
+</section>
+
+<section class="wrap alt-section">
+  <h2>{{UI_BETTER}}</h2>
+  <ul class="alt-better card">{{BETTER}}</ul>
+</section>
+
+<section class="wrap alt-section alt-cta">
+  <h2>{{UI_CTA}}</h2>
+  <p>{{UI_CTA_LEAD}}</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="{{DOWNLOAD}}">{{UI_DOWNLOAD}}</a>
+    <a class="btn btn-secondary" href="{{HOME}}">{{UI_HOME}}</a>
+  </div>
+</section>
+
+<section class="wrap alt-section">
+  <h2>{{UI_FAQ}}</h2>
+  <div class="faq">{{FAQ}}</div>
+</section>
+</main>
+
+<footer class="wrap alt-footer">
+  <p>{{TRADEMARK}}</p>
+  <p>{{UI_FOOTER}} · <a href="{{HOME}}">{{UI_HOME}}</a> · <a href="{{GITHUB}}">GitHub</a></p>
+  <p>{{UI_MADE}} <a href="https://github.com/chengffei">Felix Atelier</a> · {{UI_VERSION}} · {{UI_UPDATED}} <time datetime="{{UPDATED_ISO}}">{{UPDATED}}</time></p>
+</footer>
+
+</body>
+</html>

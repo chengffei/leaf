@@ -1,0 +1,494 @@
+{
+ "app": "Leaf",
+ "repo": "leaf",
+ "checked": "2026-12-21",
+ "pages": [
+  {
+   "slug": "apple-books",
+   "name": "Apple Books",
+   "names": [
+    "Apple Books",
+    "Kindle"
+   ],
+   "sources": [
+    {
+     "label": [
+      "Apple Books Help",
+      "Apple Books 帮助"
+     ],
+     "url": "https://support.apple.com/guide/books/import-books-audiobooks-or-pdfs-ibkseed72068/mac"
+    }
+   ],
+   "note": [
+    "How Apple Books stores imported books, its highlights and its other platforms were checked on 3 October 2026.",
+    "Apple Books 如何存放导入的书、高亮功能与其他平台三项于 2026 年 10 月 3 日核对。"
+   ],
+   "meta_title": [
+    "Leaf — An Apple Books Alternative for MOBI, AZW3 and TXT on Mac",
+    "Leaf — Apple Books 的替代品，在 Mac 上读 MOBI、AZW3、TXT"
+   ],
+   "description": [
+    "Apple Books imports EPUB, PDF and audiobooks. Leaf is a free, open-source Mac reader that opens DRM-free MOBI, AZW3, FB2, CBZ and TXT files too, straight from Finder, with no library.",
+    "Apple Books 能导入 EPUB、PDF 和有声书。Leaf 是免费开源的 Mac 阅读器，无 DRM 的 MOBI、AZW3、FB2、CBZ、TXT 也能在访达里直接打开，不建书库。"
+   ],
+   "title": [
+    "A free, open-source alternative to Apple Books for MOBI, AZW3 and TXT on Mac",
+    "免费开源的 Apple Books 替代品，在 Mac 上读 MOBI、AZW3、TXT"
+   ],
+   "lead": [
+    "Apple Books imports EPUB books, PDFs and audiobooks. Leaf opens the formats it leaves out, straight from Finder.",
+    "Apple Books 能导入 EPUB、PDF 和有声书。它不收的格式，Leaf 在访达里直接打开。"
+   ],
+   "who": [
+    "This page is for people who have DRM-free MOBI, AZW3, FB2, CBZ or TXT files that Apple Books won’t take, or who would rather open a book like a document than import it into a library. If your books come from Apple’s store, or you also read on an iPhone or iPad, Apple Books is the right app and Leaf doesn’t replace it.",
+    "如果你手上有无 DRM 的 MOBI、AZW3、FB2、CBZ 或 TXT 文件，Apple Books 不收；或者你更想像打开文档那样打开一本书，而不是先导入书库，这一页就是写给你的。如果你的书是在 Apple 的书店买的，或者还要在 iPhone、iPad 上读，那该用 Apple Books，Leaf 替代不了它。"
+   ],
+   "table": [
+    [
+     [
+      "Formats",
+      "格式"
+     ],
+     [
+      "EPUB, MOBI, AZW3, PDF, FB2, CBZ, TXT (DRM-free)",
+      "EPUB、MOBI、AZW3、PDF、FB2、CBZ、TXT（无 DRM）"
+     ],
+     [
+      "Apple lists EPUB books, PDFs and audiobooks for import, and says AZW files open only in their own app",
+      "Apple 列出的可导入内容是 EPUB、PDF 和有声书，并说明 AZW 文件只能用对应的 app 打开"
+     ]
+    ],
+    [
+     [
+      "Opening a file",
+      "打开文件"
+     ],
+     [
+      "In place, no library",
+      "原地打开，不建书库"
+     ],
+     [
+      "Imported into its library",
+      "导入书库"
+     ]
+    ],
+    [
+     [
+      "What it keeps",
+      "会留下什么"
+     ],
+     [
+      "Reading position, highlights and bookmarks, in its own folder",
+      "阅读位置、高亮和书签，存在自己的目录里"
+     ],
+     [
+      "A copy in its library",
+      "书库里的副本"
+     ]
+    ],
+    [
+     [
+      "Highlights and notes",
+      "高亮与笔记"
+     ],
+     [
+      "Yes; exports Markdown and Kindle clippings",
+      "有，可导出 Markdown 与 Kindle 标注"
+     ],
+     [
+      "Yes",
+      "有"
+     ]
+    ],
+    [
+     [
+      "Audiobooks",
+      "有声书"
+     ],
+     [
+      "No",
+      "没有"
+     ],
+     [
+      "Imports MP3 and Audible audiobooks",
+      "可导入 MP3 和 Audible 有声书"
+     ]
+    ],
+    [
+     [
+      "Other platforms",
+      "其他平台"
+     ],
+     [
+      "Mac only",
+      "只有 Mac"
+     ],
+     [
+      "iPhone · iPad",
+      "iPhone · iPad"
+     ]
+    ],
+    [
+     [
+      "Price · License",
+      "价格 · 协议"
+     ],
+     [
+      "Free · GPL-3.0",
+      "免费 · GPL-3.0"
+     ],
+     [
+      "Free · proprietary",
+      "免费 · 闭源"
+     ]
+    ],
+    [
+     [
+      "Requires",
+      "系统要求"
+     ],
+     [
+      "macOS 15 or later",
+      "macOS 15 或更高"
+     ],
+     [
+      "Built into macOS",
+      "系统自带"
+     ]
+    ]
+   ],
+   "points": [
+    [
+     [
+      "It opens the file where it is",
+      "文件在哪就在哪打开"
+     ],
+     [
+      "Double-click a book in Finder and it opens in its own window. Leaf doesn’t import it, copy it or write anything into it.",
+      "在访达里双击一本书，它就在自己的窗口里打开。Leaf 不导入，不复制，也不往书里写任何东西。"
+     ]
+    ],
+    [
+     [
+      "About a second, then gone",
+      "约一秒打开，关窗就走"
+     ],
+     [
+      "A book opens in about a second. Close the window and the app quits, so nothing stays running.",
+      "一本书约一秒打开。关掉窗口应用就退出，不留任何东西在后台。"
+     ]
+    ],
+    [
+     [
+      "Your notes leave with you",
+      "笔记可以带走"
+     ],
+     [
+      "Highlights, notes and bookmarks export as Markdown or in Kindle’s My Clippings format.",
+      "高亮、笔记和书签可以导出成 Markdown，或 Kindle 的 My Clippings 格式。"
+     ]
+    ]
+   ],
+   "better": [
+    [
+     "You read on an iPhone or iPad as well. Apple Books runs there, and with iCloud for Books the books you import on one device show up on the others. Leaf is Mac only and has no sync.",
+     "你还要在 iPhone 或 iPad 上读。Apple Books 在这些设备上都有，开了 iCloud，在一台设备上导入的书在其他设备上也能看到。Leaf 只有 Mac 版，不做同步。"
+    ],
+    [
+     "You listen to audiobooks. Apple Books imports MP3 and Audible audiobooks; Leaf has none.",
+     "你听有声书。Apple Books 可以导入 MP3 和 Audible 有声书，Leaf 没有这项功能。"
+    ],
+    [
+     "You want a library that keeps your books in one place. Leaf has no library, on purpose.",
+     "你想要一个把书集中管起来的书库。Leaf 有意不做书库。"
+    ],
+    [
+     "Your books have DRM. Leaf opens only DRM-free files.",
+     "你的书带 DRM。Leaf 只能打开无 DRM 的文件。"
+    ]
+   ],
+   "faq": [
+    [
+     [
+      "Can Apple Books open MOBI or AZW3 files?",
+      "Apple Books 能打开 MOBI 或 AZW3 文件吗？"
+     ],
+     [
+      "Apple’s help page for importing into Books on Mac lists EPUB books, PDFs and audiobooks, and says AZW files can only be opened in their own app. Leaf opens DRM-free MOBI and AZW3 files directly.",
+      "Apple 关于在 Mac 上向「图书」导入内容的帮助页，列出的是 EPUB、PDF 和有声书，并说明 AZW 文件只能用对应的 app 打开。Leaf 可以直接打开无 DRM 的 MOBI 和 AZW3 文件。"
+     ]
+    ],
+    [
+     [
+      "How do I read a TXT novel on a Mac?",
+      "在 Mac 上怎么读 TXT 小说？"
+     ],
+     [
+      "Install Leaf, then double-click the file, or right-click it and choose Open With › Leaf. Leaf detects the encoding (UTF-8, UTF-16, GBK, Big5), turns chapter headings into a table of contents and paginates the text like a book.",
+      "装好 Leaf，双击文件，或右键选「打开方式 › Leaf」。Leaf 会自动识别编码（UTF-8、UTF-16、GBK、Big5），把章节标题变成目录，并像书一样分页。"
+     ]
+    ],
+    [
+     [
+      "Does Leaf replace Apple Books?",
+      "Leaf 能完全替代 Apple Books 吗？"
+     ],
+     [
+      "Only for reading files you already have. Leaf has no store, no library, no sync and no audiobooks.",
+      "只在阅读手头已有的文件这件事上可以。Leaf 没有书店，没有书库，不同步，也不支持有声书。"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "calibre",
+   "name": "Calibre",
+   "names": [
+    "calibre"
+   ],
+   "sources": [
+    {
+     "label": [
+      "the calibre download page for macOS",
+      "calibre macOS 下载页"
+     ],
+     "url": "https://calibre-ebook.com/download_osx"
+    },
+    {
+     "label": [
+      "the calibre viewer manual",
+      "calibre 阅读器手册"
+     ],
+     "url": "https://manual.calibre-ebook.com/viewer.html"
+    },
+    {
+     "label": [
+      "calibre’s About page",
+      "calibre 的介绍页"
+     ],
+     "url": "https://calibre-ebook.com/about"
+    }
+   ],
+   "note": [
+    "Calibre’s interface toolkit and license were checked on 3 October 2026.",
+    "Calibre 的界面框架与协议于 2026 年 10 月 3 日核对。"
+   ],
+   "meta_title": [
+    "Leaf — A Small Alternative to Calibre for Reading Ebooks on Mac",
+    "Leaf — Calibre 的轻量替代品，在 Mac 上读电子书"
+   ],
+   "description": [
+    "Calibre is a library manager and converter with a viewer inside. Leaf is only the reader: a free, open-source, native Mac app that opens EPUB, MOBI, AZW3 and TXT from Finder.",
+    "Calibre 是带阅读器的书库管理和格式转换工具。Leaf 只是阅读器：免费开源的原生 Mac 应用，EPUB、MOBI、AZW3、TXT 在访达里直接打开。"
+   ],
+   "title": [
+    "A free, open-source alternative to Calibre for reading ebooks on Mac",
+    "免费开源的 Calibre 替代品，在 Mac 上读电子书"
+   ],
+   "lead": [
+    "Calibre manages, converts and reads. Leaf only reads, in a small native Mac app. Both are free and open source.",
+    "Calibre 能管书、转格式、阅读。Leaf 只管阅读，是一个小巧的原生 Mac 应用。两个都免费开源。"
+   ],
+   "who": [
+    "This page is for people who installed Calibre only to read a MOBI, AZW3 or EPUB file on a Mac. Calibre is an ebook manager with a converter, an editor and a viewer; Leaf is just the reader. If you convert books, edit their metadata or send them to an e-reader, keep Calibre: Leaf does none of that.",
+    "如果你装 Calibre 只是为了在 Mac 上读一本 MOBI、AZW3 或 EPUB，这一页就是写给你的。Calibre 是电子书管理工具，带格式转换、编辑器和阅读器；Leaf 只是阅读器。如果你要转格式、改元数据，或把书传到电子书阅读器上，请继续用 Calibre，这些 Leaf 都不做。"
+   ],
+   "table": [
+    [
+     [
+      "What it is",
+      "它是什么"
+     ],
+     [
+      "An ebook reader",
+      "电子书阅读器"
+     ],
+     [
+      "An ebook manager with a converter, an editor and a viewer",
+      "电子书管理工具，带格式转换、编辑器和阅读器"
+     ]
+    ],
+    [
+     [
+      "Opening a file",
+      "打开文件"
+     ],
+     [
+      "In place, no library",
+      "原地打开，不建书库"
+     ],
+     [
+      "Library first; viewer can run alone",
+      "以书库为主，阅读器可单独启动"
+     ]
+    ],
+    [
+     [
+      "Formats it reads",
+      "能读的格式"
+     ],
+     [
+      "EPUB, MOBI, AZW3, PDF, FB2, CBZ, TXT (DRM-free)",
+      "EPUB、MOBI、AZW3、PDF、FB2、CBZ、TXT（无 DRM）"
+     ],
+     [
+      "“All the major e-book formats”, says its manual",
+      "手册的说法是「所有主流电子书格式」"
+     ]
+    ],
+    [
+     [
+      "Highlights and notes",
+      "高亮与笔记"
+     ],
+     [
+      "Yes; exports Markdown and Kindle clippings",
+      "有，可导出 Markdown 与 Kindle 标注"
+     ],
+     [
+      "Yes",
+      "有"
+     ]
+    ],
+    [
+     [
+      "Read aloud",
+      "朗读"
+     ],
+     [
+      "No",
+      "没有"
+     ],
+     [
+      "Yes",
+      "有"
+     ]
+    ],
+    [
+     [
+      "Interface",
+      "界面"
+     ],
+     [
+      "Native (SwiftUI)",
+      "原生（SwiftUI）"
+     ],
+     [
+      "Qt",
+      "Qt"
+     ]
+    ],
+    [
+     [
+      "Requires",
+      "系统要求"
+     ],
+     [
+      "macOS 15 or later",
+      "macOS 15 或更高"
+     ],
+     [
+      "macOS 15 or later for calibre 9.21; older releases for older systems",
+      "calibre 9.21 需要 macOS 15 或更高；旧系统可用旧版本"
+     ]
+    ],
+    [
+     [
+      "Price · License",
+      "价格 · 协议"
+     ],
+     [
+      "Free · GPL-3.0",
+      "免费 · GPL-3.0"
+     ],
+     [
+      "Free · GPL-3.0",
+      "免费 · GPL-3.0"
+     ]
+    ]
+   ],
+   "points": [
+    [
+     [
+      "Only a reader",
+      "只是阅读器"
+     ],
+     [
+      "Leaf is a download of about 5 MB with nothing to set up: no library to create, no import step. Double-click a book in Finder and read.",
+      "Leaf 安装包约 5 MB，装完不用设置：不用建书库，也没有导入这一步。在访达里双击一本书就能读。"
+     ]
+    ],
+    [
+     [
+      "About a second, then gone",
+      "约一秒打开，关窗就走"
+     ],
+     [
+      "A book opens in about a second. Close the window and the app quits, so nothing stays running.",
+      "一本书约一秒打开。关掉窗口应用就退出，不留任何东西在后台。"
+     ]
+    ],
+    [
+     [
+      "Made for long reading",
+      "为长时间阅读而做"
+     ],
+     [
+      "Time left estimated from your own reading speed, typography presets, any installed font, four themes, and vertical text for Japanese books.",
+      "按你自己的阅读速度估算剩余时间，有排版预设，可用任意已装字体，四种主题，日文书支持竖排。"
+     ]
+    ]
+   ],
+   "better": [
+    [
+     "You convert ebooks between formats, edit metadata or edit the books themselves. Calibre does all three; Leaf only reads.",
+     "你要转换电子书格式、改元数据，或直接编辑书的内容。这三样 Calibre 都能做，Leaf 只能读。"
+    ],
+    [
+     "You send books to an e-reader. Calibre’s About page says it supports almost every e-reader.",
+     "你要把书传到电子书阅读器上。Calibre 的介绍页说它支持几乎所有电子书阅读器。"
+    ],
+    [
+     "You want books read aloud. Calibre’s viewer can do that; Leaf can’t.",
+     "你想让书朗读出来。Calibre 的阅读器可以，Leaf 不行。"
+    ],
+    [
+     "You manage a large collection and want to search, sort and tag it.",
+     "你有大量藏书，需要搜索、排序和打标签。"
+    ]
+   ],
+   "faq": [
+    [
+     [
+      "Do I need Calibre to read MOBI or AZW3 on a Mac?",
+      "在 Mac 上读 MOBI 或 AZW3 一定要装 Calibre 吗？"
+     ],
+     [
+      "No. Leaf opens DRM-free MOBI and AZW3 files directly: double-click the file in Finder, or right-click it and choose Open With › Leaf.",
+      "不用。Leaf 可以直接打开无 DRM 的 MOBI 和 AZW3 文件：在访达里双击，或右键选「打开方式 › Leaf」。"
+     ]
+    ],
+    [
+     [
+      "Can Leaf convert ebooks?",
+      "Leaf 能转换电子书格式吗？"
+     ],
+     [
+      "No. Leaf only reads. To convert between formats, use Calibre.",
+      "不能。Leaf 只管阅读。要转换格式，请用 Calibre。"
+     ]
+    ],
+    [
+     [
+      "Can I keep Calibre for my library and read in Leaf?",
+      "可以用 Calibre 管书库，用 Leaf 来读吗？"
+     ],
+     [
+      "Yes. Leaf opens a book file wherever it is stored and never writes into it. Your reading position, highlights and notes are kept in Leaf’s own folder.",
+      "可以。书放在哪里 Leaf 就在哪里打开，从不往书的文件里写东西。阅读位置、高亮和笔记存在 Leaf 自己的目录里。"
+     ]
+    ]
+   ]
+  }
+ ]
+}

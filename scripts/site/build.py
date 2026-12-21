@@ -10,6 +10,7 @@ import datetime
 import html
 import json
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -289,6 +290,9 @@ def main():
         print(f"{lang}: {page['out'].relative_to(ROOT)} ({len(out):,} bytes, {len(faq_items(out))} FAQ)")
     (ROOT / "docs/sitemap.xml").write_text(sitemap())
     print("sitemap: docs/sitemap.xml")
+    sys.dont_write_bytecode = True
+    import alternatives  # the unlinked “alternative to X” pages; see alternatives.py
+    alternatives.build()
 
 
 if __name__ == "__main__":
