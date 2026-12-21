@@ -7,6 +7,7 @@ struct BookWindow: View {
     @State private var introducing = true
     @State private var pageText = ""
     @State private var asksDefault = false
+    @State private var asksStar = false
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.openSettings) private var openSettings
     private let settings = ReaderSettings.shared
@@ -41,10 +42,14 @@ struct BookWindow: View {
             if asksDefault {
                 DefaultReaderPrompt { asksDefault = false }
                     .transition(.move(edge: .bottom).combined(with: .opacity))
+            } else if asksStar {
+                StarPromptBar { asksStar = false }
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
         .animation(.easeOut(duration: 0.2), value: model.showsTOC)
         .animation(.easeOut(duration: 0.25), value: asksDefault)
+        .animation(.easeOut(duration: 0.25), value: asksStar)
         .toolbar {
             ToolbarItem(placement: .navigation) {
                 Button { model.toggleTOC() } label: {
@@ -91,11 +96,19 @@ struct BookWindow: View {
         }
         .onChange(of: chromeVisible, initial: true) { _, visible in model.setChromeVisible(visible) }
         .task {
-            // 等书翻开、工具栏淡出后再问，别和开书抢注意力
-            guard book.isEPUB, DefaultReader.shouldAsk else { return }
+            StarPrompt.noteBookOpened()
+            // 等书翻开、工具栏淡出后再问，别和开书抢注意力；一次只出一条，这次问了默认阅读器，Star 提示就留到下次开书
+            let asksDefaultNow = book.isEPUB && DefaultReader.shouldAsk
+            guard asksDefaultNow || StarPrompt.isDue() else { return }
             try? await Task.sleep(for: .seconds(3.5))
-            DefaultReader.markAsked()
-            asksDefault = true
+            guard !Task.isCancelled else { return } // 窗口在这几秒里关了：没出现过，不能记成出过
+            if asksDefaultNow {
+                DefaultReader.markAsked()
+                asksDefault = true
+            } else if StarPrompt.isDue() { // 同时开着的另一个窗口可能刚出过
+                StarPrompt.markShown()
+                asksStar = true
+            }
         }
         .alert("Go to Page", isPresented: $model.showsPageJump) {
             TextField("", text: $pageText)
@@ -532,6 +545,9 @@ struct ReaderCommands: Commands {
     @FocusedValue(\.reader) private var reader
 
     var body: some Commands {
+        CommandGroup(after: .appInfo) {
+            Button("Star Leaf on GitHub…") { StarPrompt.openRepository() }
+        }
         // 侧栏只有目录这一种用途，不再挂系统的「显示边栏」，免得两个菜单项管同一件事
         CommandGroup(before: .toolbar) {
             Button(reader?.showsTOC == true && reader?.panelTab == .toc ? "Hide Contents" : "Show Contents") {
