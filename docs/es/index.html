@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Leaf — Lector gratuito de EPUB, MOBI y AZW3 para Mac, sin biblioteca</title>
+<title>Leaf — Lector de EPUB, MOBI y TXT gratis para Mac</title>
 <meta name="description" content="Lector de ebooks gratuito y de código abierto para Mac. Doble clic en un EPUB, MOBI, AZW3, PDF, FB2, CBZ o TXT para leer; cierra la ventana para salir. Sin biblioteca, sin cuenta. Nativo, unos 5 MB.">
 <link rel="canonical" href="https://chengffei.github.io/leaf/es/">
 <link rel="alternate" hreflang="en" href="https://chengffei.github.io/leaf/">
@@ -20,8 +20,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Leaf">
 <meta property="og:url" content="https://chengffei.github.io/leaf/es/">
-<meta property="og:title" content="Leaf — Lector gratuito de EPUB, MOBI y AZW3 para Mac, sin biblioteca">
-<meta property="og:description" content="Doble clic para leer. Cierra y listo. Un pequeño lector de ebooks nativo para Mac. Gratis y de código abierto.">
+<meta property="og:title" content="Leaf — Lector de EPUB, MOBI y TXT gratis para Mac">
+<meta property="og:description" content="Un pequeño lector de ebooks nativo para Mac: EPUB, MOBI, AZW3, PDF, FB2, CBZ y TXT. Subrayados y notas exportables. Sin biblioteca ni cuenta. Gratis y de código abierto.">
 <meta property="og:image" content="https://chengffei.github.io/leaf/images/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -35,8 +35,8 @@
 <meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:locale:alternate" content="de_DE">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Leaf — Lector gratuito de EPUB, MOBI y AZW3 para Mac, sin biblioteca">
-<meta name="twitter:description" content="Doble clic para leer. Cierra y listo. Un pequeño lector de ebooks nativo para Mac. Gratis y de código abierto.">
+<meta name="twitter:title" content="Leaf — Lector de EPUB, MOBI y TXT gratis para Mac">
+<meta name="twitter:description" content="Un pequeño lector de ebooks nativo para Mac: EPUB, MOBI, AZW3, PDF, FB2, CBZ y TXT. Subrayados y notas exportables. Sin biblioteca ni cuenta. Gratis y de código abierto.">
 <meta name="twitter:image" content="https://chengffei.github.io/leaf/images/og.png">
 <link rel="icon" type="image/png" sizes="64x64" href="../images/favicon.png">
 <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
@@ -53,7 +53,25 @@
   "dateModified": "2026-12-21",
   "inLanguage": "es",
   "url": "https://chengffei.github.io/leaf/es/",
-  "downloadUrl": "https://github.com/chengffei/leaf/releases/latest/download/Leaf.dmg",
+  "downloadUrl": [
+    "https://github.com/chengffei/leaf/releases/latest/download/Leaf.dmg",
+    "https://github.com/chengffei/leaf/releases/latest/download/Leaf-AppleSilicon.dmg"
+  ],
+  "fileSize": "6 MB",
+  "processorRequirements": "Apple silicon or Intel",
+  "softwareRequirements": "macOS 15 or later",
+  "featureList": [
+    "Opens EPUB, MOBI, AZW3, PDF, FB2, FBZ, CBZ and TXT without conversion",
+    "TXT with automatic encoding detection (UTF-8, GBK, Big5) and chapter detection",
+    "Highlights, notes and bookmarks, exported as Markdown or Kindle My Clippings",
+    "One-step dictionary lookup",
+    "Vertical text for Japanese books",
+    "Any installed font, Literata built in, adjustable size, weight, spacing and margins",
+    "Paper, sepia, e-ink and dark themes",
+    "Time left estimated from your own reading speed",
+    "No library, no account, no sync"
+  ],
+  "releaseNotes": "https://github.com/chengffei/leaf/releases",
   "fileFormat": [
     "application/epub+zip",
     "application/x-mobipocket-ebook",
@@ -77,7 +95,10 @@
     "name": "Felix",
     "url": "https://github.com/chengffei"
   },
-  "codeRepository": "https://github.com/chengffei/leaf"
+  "codeRepository": "https://github.com/chengffei/leaf",
+  "sameAs": [
+    "https://github.com/chengffei/leaf"
+  ]
 }
 </script>
 <script type="application/ld+json">
@@ -148,6 +169,22 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "No. Leaf abre los libros donde están, sin importarlos ni copiarlos. Leaf solo guarda dónde te quedaste en cada libro; como cualquier app de documentos de Mac, macOS muestra los archivos recientes en Archivo › Abrir reciente."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puedo leer novelas TXT en el Mac con índice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Abre el archivo TXT con Leaf. Reconoce solo UTF-8, GBK y Big5, y convierte títulos como Chapter 1 o 第一章 en el índice. Las líneas cortadas a ancho fijo se vuelven a unir en párrafos."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Leaf funciona en Mac con Intel?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Leaf.dmg es una app universal para Mac con Apple silicon e Intel. Leaf-AppleSilicon.dmg es una descarga más ligera solo para Apple silicon. Ambas requieren macOS 15 o posterior."
       }
     }
   ]
@@ -226,7 +263,7 @@
   table.compare td:first-child { color: var(--muted); }
   table.compare th:nth-child(2), table.compare td:nth-child(2) { background: rgba(44, 115, 85, .06); font-weight: 600; }
   table.compare th, table.compare td { padding-left: 18px; padding-right: 18px; }
-  .eyebrow { margin: 0 0 14px; font-size: 15px; font-weight: 600; letter-spacing: .02em; color: var(--green); }
+  .eyebrow { line-height: 1.4; margin: 0 0 14px; font-size: 15px; font-weight: 600; letter-spacing: .02em; color: var(--green); }
   .faq { max-width: 760px; margin: 0 auto; }
   .faq details { background: var(--card); border-radius: 14px; padding: 18px 24px; margin-bottom: 12px; }
   .faq summary { cursor: pointer; font-weight: 600; font-size: 17px; list-style: none; }
@@ -234,7 +271,7 @@
   .faq summary::after { content: "+"; float: right; color: var(--muted); font-weight: 400; }
   .faq details[open] summary::after { content: "–"; }
   .faq p { margin: 10px 0 0; color: var(--muted); font-size: 16px; }
-  h1 {
+  .headline {
     font-size: clamp(40px, 7vw, 68px); line-height: 1.08; letter-spacing: -.02em;
     margin: 0 0 18px; font-weight: 700;
   }
@@ -329,8 +366,8 @@
 
 <header class="hero wrap">
   <img class="icon" src="../images/icon-256.png" width="128" height="128" alt="Leaf app icon">
-  <p class="eyebrow">Lector de ebooks de código abierto para Mac · EPUB · MOBI · AZW3 · PDF · FB2 · CBZ · TXT</p>
-  <h1>Doble clic para leer. Cierra y listo.</h1>
+  <h1 class="eyebrow">Lector de ebooks de código abierto para Mac · EPUB · MOBI · AZW3 · PDF · FB2 · CBZ · TXT</h1>
+  <p class="headline">Doble clic para leer. Cierra y listo.</p>
   <p class="lead">
     
     Un libro, una ventana. Sin estantería, solo tu página.
@@ -351,7 +388,7 @@
 
 <div class="wrap">
   <div class="shot">
-    <img src="../images/reading-es.png" width="1600" height="1106" alt="Leaf leyendo Don Quijote de Cervantes en Mac, a dos columnas" loading="eager">
+    <img src="../images/reading-es.webp" width="1600" height="1106" alt="Leaf leyendo Don Quijote de Cervantes en Mac, a dos columnas" loading="eager" fetchpriority="high" decoding="async">
   </div>
 </div>
 
@@ -443,7 +480,7 @@
       </p>
     </div>
     <div class="shot">
-      <img src="../images/toc-es.png" width="1600" height="1106" alt="El panel de índice de Leaf, Don Quijote" loading="lazy">
+      <img src="../images/toc-es.webp" width="1600" height="1106" alt="El panel de índice de Leaf, Don Quijote" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
@@ -539,6 +576,8 @@
     <details><summary>¿Leaf puede abrir los libros que compré en Kindle?</summary><p>Solo archivos sin DRM. Los libros comprados en la Kindle Store suelen tener DRM y Leaf no puede abrirlos.</p></details>
     <details><summary>¿Leaf es una app de Kindle?</summary><p>No. Leaf es un proyecto independiente de código abierto, sin relación con Amazon. Abre archivos EPUB, MOBI y AZW3 sin DRM en tu Mac, sin tienda ni cuenta.</p></details>
     <details><summary>¿Leaf tiene biblioteca o estantería?</summary><p>No. Leaf abre los libros donde están, sin importarlos ni copiarlos. Leaf solo guarda dónde te quedaste en cada libro; como cualquier app de documentos de Mac, macOS muestra los archivos recientes en Archivo › Abrir reciente.</p></details>
+    <details><summary>¿Puedo leer novelas TXT en el Mac con índice?</summary><p>Sí. Abre el archivo TXT con Leaf. Reconoce solo UTF-8, GBK y Big5, y convierte títulos como Chapter 1 o 第一章 en el índice. Las líneas cortadas a ancho fijo se vuelven a unir en párrafos.</p></details>
+    <details><summary>¿Leaf funciona en Mac con Intel?</summary><p>Sí. Leaf.dmg es una app universal para Mac con Apple silicon e Intel. Leaf-AppleSilicon.dmg es una descarga más ligera solo para Apple silicon. Ambas requieren macOS 15 o posterior.</p></details>
   </div>
 </section>
 

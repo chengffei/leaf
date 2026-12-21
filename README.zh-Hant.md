@@ -6,7 +6,8 @@
 
 <p align="center">
   按兩下就讀，關掉就走。<br>
-  小巧的原生 Mac 電子書閱讀器，免費開源。
+  小巧的原生 Mac 電子書閱讀器，免費開源。<br>
+  EPUB、MOBI、AZW3、PDF、FB2、CBZ、TXT 按兩下即讀，Apple 晶片和 Intel 的 Mac 都能用。
 </p>
 
 <p align="center">

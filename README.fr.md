@@ -6,7 +6,8 @@
 
 <p align="center">
   Double-cliquez pour lire. Fermez pour partir.<br>
-  Une liseuse légère et native pour Mac. Gratuite et open source.
+  Une liseuse légère et native pour Mac. Gratuite et open source.<br>
+  EPUB, MOBI, AZW3, PDF, FB2, CBZ et TXT, sur Mac Apple silicon et Intel.
 </p>
 
 <p align="center">

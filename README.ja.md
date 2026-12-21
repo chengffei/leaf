@@ -6,7 +6,8 @@
 
 <p align="center">
   ダブルクリックで読む。閉じたら終わり。<br>
-  小さくてネイティブな Mac 用電子書籍リーダー。無料でオープンソース。
+  小さくてネイティブな Mac 用電子書籍リーダー。無料でオープンソース。<br>
+  EPUB、MOBI、AZW3、PDF、FB2、CBZ、TXT をダブルクリックで。Apple シリコンと Intel の Mac に対応。
 </p>
 
 <p align="center">

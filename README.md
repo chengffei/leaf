@@ -1,12 +1,13 @@
 <p align="center">
-  <img src="docs/images/icon.png" width="128" alt="Leaf">
+  <img src="docs/images/icon.png" width="128" alt="Leaf app icon">
 </p>
 
 <h1 align="center">Leaf</h1>
 
 <p align="center">
   Double-click to read. Close to leave.<br>
-  A small, native e-book reader for Mac. Free and open source.
+  A small, native e-book reader for Mac. Free and open source.<br>
+  EPUB, MOBI, AZW3, PDF, FB2, CBZ and TXT on Apple silicon and Intel Macs.
 </p>
 
 <p align="center">
@@ -26,7 +27,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/reading.png" width="760" alt="Leaf reading view">
+  <img src="docs/images/reading.png" width="760" alt="Leaf ebook reader on Mac showing a book in two columns">
 </p>
 
 ## Why Leaf

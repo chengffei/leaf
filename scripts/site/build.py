@@ -17,6 +17,19 @@ HERE = Path(__file__).parent
 TEMPLATE = HERE / "index.template.html"
 SITE = "https://chengffei.github.io/leaf/"
 DOWNLOAD = "https://github.com/chengffei/leaf/releases/latest/download/Leaf.dmg"
+DOWNLOAD_AS = "https://github.com/chengffei/leaf/releases/latest/download/Leaf-AppleSilicon.dmg"
+# 结构化数据里的功能列表，各语言共用英文
+FEATURES = [
+    "Opens EPUB, MOBI, AZW3, PDF, FB2, FBZ, CBZ and TXT without conversion",
+    "TXT with automatic encoding detection (UTF-8, GBK, Big5) and chapter detection",
+    "Highlights, notes and bookmarks, exported as Markdown or Kindle My Clippings",
+    "One-step dictionary lookup",
+    "Vertical text for Japanese books",
+    "Any installed font, Literata built in, adjustable size, weight, spacing and margins",
+    "Paper, sepia, e-ink and dark themes",
+    "Time left estimated from your own reading speed",
+    "No library, no account, no sync",
+]
 
 VERSION = re.search(r'MARKETING_VERSION: "([^"]+)"', (ROOT / "project.yml").read_text()).group(1)
 TODAY = datetime.date.today()
@@ -40,44 +53,44 @@ DATES = {
 # 顺序 = 语言菜单的顺序。dir 是 docs 下的目录（英文在根）
 PAGES = {
     "en": dict(dir="", html_lang="en", og_locale="en_US", name="English",
-        title="Leaf — Free EPUB, MOBI and AZW3 Reader for Mac, No Library",
+        title="Leaf — Free EPUB, MOBI & TXT Reader for Mac, Open Source",
         description="A free, open-source ebook reader for Mac. Double-click an EPUB, MOBI, AZW3, PDF, FB2, CBZ or TXT file to read; close the window to quit. No library, no account. Native, about 5 MB.",
-        og_description="Double-click to read. Close to leave. A small, native ebook reader for Mac. Free and open source.",
+        og_description="A small, native ebook reader for Mac: EPUB, MOBI, AZW3, PDF, FB2, CBZ and TXT. Highlights, notes, Kindle-style export. No library, no account. Free and open source.",
         app_description="A free, open-source Mac ebook reader for EPUB, MOBI, AZW3, PDF, FB2, CBZ and TXT. No library, no account."),
     "zh": dict(dir="zh/", html_lang="zh-Hans", og_locale="zh_CN", name="简体中文",
-        title="Leaf — 不建书库的 Mac 电子书阅读器",
+        title="Leaf — 免费开源的 Mac 电子书阅读器，支持 EPUB、MOBI、TXT",
         description="免费开源的 Mac 电子书阅读器。双击 EPUB、MOBI、AZW3、PDF、FB2、CBZ、TXT 即读，关窗即退。没有书库，不用账号。原生应用，约 5 MB。",
-        og_description="双击就读，关窗就走。小巧的原生 Mac 电子书阅读器，免费开源。",
+        og_description="小巧的原生 Mac 电子书阅读器：EPUB、MOBI、AZW3、PDF、FB2、CBZ、TXT 双击就读，TXT 自动分章。高亮笔记可导出，不建书库，不要账号，免费开源。",
         app_description="免费开源的 Mac 电子书阅读器，打开 EPUB、MOBI、AZW3、PDF、FB2、CBZ、TXT。没有书库，不用账号。"),
     "zh-Hant": dict(dir="zh-hant/", html_lang="zh-Hant", og_locale="zh_TW", name="繁體中文",
-        title="Leaf — 不建書庫的 Mac 電子書閱讀器，支援直排",
+        title="Leaf — 免費開源的 Mac 電子書閱讀器，支援 EPUB、TXT 與直排",
         description="免費開源的 Mac 電子書閱讀器。按兩下 EPUB、MOBI、AZW3、PDF、FB2、CBZ、TXT 即讀，關窗即退。直排的書照原樣直排。沒有書庫，不用帳號。原生應用程式，約 5 MB。",
-        og_description="按兩下就讀，關窗就走。小巧的原生 Mac 電子書閱讀器，免費開源，支援直排。",
+        og_description="小巧的原生 Mac 電子書閱讀器：EPUB、MOBI、AZW3、PDF、FB2、CBZ、TXT 按兩下就讀，支援直排，TXT 自動分章。免費開源，不建書庫。",
         app_description="免費開源的 Mac 電子書閱讀器，打開 EPUB、MOBI、AZW3、PDF、FB2、CBZ、TXT。沒有書庫，不用帳號。"),
     "ja": dict(dir="ja/", html_lang="ja", og_locale="ja_JP", name="日本語",
-        title="Leaf — 本棚のいらない Mac 用電子書籍リーダー、縦書き対応",
+        title="Leaf — 無料の Mac 用 EPUB・TXT リーダー、縦書き対応",
         description="無料でオープンソースの Mac 用電子書籍リーダー。EPUB、MOBI、AZW3、PDF、FB2、CBZ、TXT をダブルクリックで読み、ウインドウを閉じれば終了。縦書きの本はそのまま縦書きで、ルビも表示。ライブラリもアカウントも不要。ネイティブアプリ、約 5 MB。",
-        og_description="ダブルクリックで読む。閉じれば終わり。縦書き対応の小さなネイティブ Mac 用電子書籍リーダー。無料・オープンソース。",
+        og_description="EPUB、MOBI、AZW3、PDF、FB2、CBZ、TXT をダブルクリックで読める、縦書き対応の小さな Mac 用電子書籍リーダー。ハイライトとメモを書き出せます。無料・オープンソース。",
         app_description="無料でオープンソースの Mac 用電子書籍リーダー。EPUB、MOBI、AZW3、PDF、FB2、CBZ、TXT を開く。縦書き対応。ライブラリもアカウントも不要。"),
     "ko": dict(dir="ko/", html_lang="ko", og_locale="ko_KR", name="한국어",
-        title="Leaf — 라이브러리 없는 Mac 전자책 리더",
+        title="Leaf — 무료 Mac EPUB·MOBI·TXT 전자책 리더",
         description="무료 오픈 소스 Mac 전자책 리더. EPUB, MOBI, AZW3, PDF, FB2, CBZ, TXT를 두 번 클릭해 읽고 창을 닫으면 종료. 라이브러리도 계정도 없음. 네이티브 앱, 약 5 MB.",
-        og_description="두 번 클릭해 읽고, 창을 닫으면 끝. 작고 네이티브한 Mac 전자책 리더. 무료 오픈 소스.",
+        og_description="EPUB, MOBI, AZW3, PDF, FB2, CBZ, TXT를 두 번 클릭해 읽는 작고 네이티브한 Mac 전자책 리더. 하이라이트와 메모 내보내기. 무료 오픈 소스.",
         app_description="무료 오픈 소스 Mac 전자책 리더. EPUB, MOBI, AZW3, PDF, FB2, CBZ, TXT를 엽니다. 라이브러리도 계정도 없습니다."),
     "fr": dict(dir="fr/", html_lang="fr", og_locale="fr_FR", name="Français",
-        title="Leaf — Lecteur EPUB, MOBI et AZW3 gratuit pour Mac, sans bibliothèque",
+        title="Leaf — Lecteur EPUB, MOBI et TXT gratuit pour Mac, open source",
         description="Lecteur d’ebooks gratuit et open source pour Mac. Double-cliquez sur un EPUB, MOBI, AZW3, PDF, FB2, CBZ ou TXT pour lire ; fermez la fenêtre pour quitter. Pas de bibliothèque, pas de compte. Natif, environ 5 Mo.",
-        og_description="Double-cliquez pour lire. Fermez pour partir. Un petit lecteur d’ebooks natif pour Mac. Gratuit et open source.",
+        og_description="Un petit lecteur d’ebooks natif pour Mac : EPUB, MOBI, AZW3, PDF, FB2, CBZ et TXT. Surlignages et notes exportables. Sans bibliothèque ni compte. Gratuit et open source.",
         app_description="Lecteur d’ebooks gratuit et open source pour Mac : EPUB, MOBI, AZW3, PDF, FB2, CBZ et TXT. Pas de bibliothèque, pas de compte."),
     "de": dict(dir="de/", html_lang="de", og_locale="de_DE", name="Deutsch",
-        title="Leaf — Kostenloser EPUB-, MOBI- und AZW3-Reader für den Mac, ohne Bibliothek",
+        title="Leaf — Kostenloser EPUB-, MOBI- und TXT-Reader für den Mac",
         description="Kostenloser Open-Source-E-Book-Reader für den Mac. EPUB, MOBI, AZW3, PDF, FB2, CBZ oder TXT per Doppelklick lesen; Fenster schließen, fertig. Keine Bibliothek, kein Konto. Nativ, etwa 5 MB.",
-        og_description="Doppelklicken und lesen. Schließen und fertig. Ein kleiner nativer E-Book-Reader für den Mac. Kostenlos und Open Source.",
+        og_description="Ein kleiner nativer E-Book-Reader für den Mac: EPUB, MOBI, AZW3, PDF, FB2, CBZ und TXT. Markierungen und Notizen exportierbar. Keine Bibliothek, kein Konto. Kostenlos und Open Source.",
         app_description="Kostenloser Open-Source-E-Book-Reader für den Mac: EPUB, MOBI, AZW3, PDF, FB2, CBZ und TXT. Keine Bibliothek, kein Konto."),
     "es": dict(dir="es/", html_lang="es", og_locale="es_ES", name="Español",
-        title="Leaf — Lector gratuito de EPUB, MOBI y AZW3 para Mac, sin biblioteca",
+        title="Leaf — Lector de EPUB, MOBI y TXT gratis para Mac",
         description="Lector de ebooks gratuito y de código abierto para Mac. Doble clic en un EPUB, MOBI, AZW3, PDF, FB2, CBZ o TXT para leer; cierra la ventana para salir. Sin biblioteca, sin cuenta. Nativo, unos 5 MB.",
-        og_description="Doble clic para leer. Cierra y listo. Un pequeño lector de ebooks nativo para Mac. Gratis y de código abierto.",
+        og_description="Un pequeño lector de ebooks nativo para Mac: EPUB, MOBI, AZW3, PDF, FB2, CBZ y TXT. Subrayados y notas exportables. Sin biblioteca ni cuenta. Gratis y de código abierto.",
         app_description="Lector de ebooks gratuito y de código abierto para Mac: EPUB, MOBI, AZW3, PDF, FB2, CBZ y TXT. Sin biblioteca, sin cuenta."),
 }
 # 首屏截图：每种语言用本语言的公版经典，日文竖排。英文是爱丽丝（reading.png）
@@ -167,7 +180,12 @@ def head(lang, page, faq):
         "dateModified": TODAY.isoformat(),
         "inLanguage": page["html_lang"],
         "url": page["url"],
-        "downloadUrl": DOWNLOAD,
+        "downloadUrl": [DOWNLOAD, DOWNLOAD_AS],
+        "fileSize": "6 MB",
+        "processorRequirements": "Apple silicon or Intel",
+        "softwareRequirements": "macOS 15 or later",
+        "featureList": FEATURES,
+        "releaseNotes": "https://github.com/chengffei/leaf/releases",
         "fileFormat": ["application/epub+zip", "application/x-mobipocket-ebook", "application/vnd.amazon.mobi8-ebook", "application/pdf", "application/x-fictionbook+xml", "application/vnd.comicbook+zip", "text/plain"],
         "screenshot": SITE + "images/" + page["shot"],
         "image": SITE + "images/icon.png",
@@ -176,6 +194,7 @@ def head(lang, page, faq):
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
         "author": {"@type": "Person", "name": "Felix", "url": "https://github.com/chengffei"},
         "codeRepository": "https://github.com/chengffei/leaf",
+        "sameAs": ["https://github.com/chengffei/leaf"],
     }
     faq_ld = {
         "@context": "https://schema.org",
@@ -227,7 +246,20 @@ def sitemap():
             f'xmlns:xhtml="http://www.w3.org/1999/xhtml">{urls}\n</urlset>\n')
 
 
+def webp_shots():
+    """截图转 WebP：缺了或比 PNG 旧才转（需要 cwebp，brew install webp）"""
+    import shutil, subprocess
+    images = ROOT / "docs/images"
+    for png in sorted(images.glob("reading*.png")) + sorted(images.glob("toc*.png")):
+        webp = png.with_suffix(".webp")
+        if webp.exists() and webp.stat().st_mtime >= png.stat().st_mtime:
+            continue
+        assert shutil.which("cwebp"), "cwebp not found: brew install webp"
+        subprocess.run(["cwebp", "-quiet", "-q", "85", "-m", "6", str(png), "-o", str(webp)], check=True)
+
+
 def main():
+    webp_shots()
     template = TEMPLATE.read_text()
     for lang, page in PAGES.items():
         body = localize(template, lang)
@@ -245,6 +277,8 @@ def main():
                .replace("{{UPDATED_ZH}}", page["updated"])
                .replace("{{UPDATED_L}}", page["updated"]))
         out = out.replace("{{HEAD}}", head(lang, page, faq_items(out)))
+        # 截图在页面里用 WebP（PNG 留给 OG 和结构化数据），体积约为 PNG 的五分之一
+        out = re.sub(r'src="([^"]*images/(?:reading|toc)[^"]*)\.png"', r'src="\1.webp"', out)
         assert "{{" not in out and "<span lang=" not in out, lang
         page["out"].parent.mkdir(parents=True, exist_ok=True)
         page["out"].write_text(out)

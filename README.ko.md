@@ -6,7 +6,8 @@
 
 <p align="center">
   이중 클릭하면 읽고, 닫으면 끝.<br>
-  작고 가벼운 Mac 전용 전자책 리더. 무료 오픈 소스.
+  작고 가벼운 Mac 전용 전자책 리더. 무료 오픈 소스.<br>
+  EPUB, MOBI, AZW3, PDF, FB2, CBZ, TXT를 두 번 클릭으로. Apple 실리콘과 Intel Mac 모두 지원.
 </p>
 
 <p align="center">

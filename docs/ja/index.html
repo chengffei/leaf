@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Leaf — 本棚のいらない Mac 用電子書籍リーダー、縦書き対応</title>
+<title>Leaf — 無料の Mac 用 EPUB・TXT リーダー、縦書き対応</title>
 <meta name="description" content="無料でオープンソースの Mac 用電子書籍リーダー。EPUB、MOBI、AZW3、PDF、FB2、CBZ、TXT をダブルクリックで読み、ウインドウを閉じれば終了。縦書きの本はそのまま縦書きで、ルビも表示。ライブラリもアカウントも不要。ネイティブアプリ、約 5 MB。">
 <link rel="canonical" href="https://chengffei.github.io/leaf/ja/">
 <link rel="alternate" hreflang="en" href="https://chengffei.github.io/leaf/">
@@ -20,8 +20,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Leaf">
 <meta property="og:url" content="https://chengffei.github.io/leaf/ja/">
-<meta property="og:title" content="Leaf — 本棚のいらない Mac 用電子書籍リーダー、縦書き対応">
-<meta property="og:description" content="ダブルクリックで読む。閉じれば終わり。縦書き対応の小さなネイティブ Mac 用電子書籍リーダー。無料・オープンソース。">
+<meta property="og:title" content="Leaf — 無料の Mac 用 EPUB・TXT リーダー、縦書き対応">
+<meta property="og:description" content="EPUB、MOBI、AZW3、PDF、FB2、CBZ、TXT をダブルクリックで読める、縦書き対応の小さな Mac 用電子書籍リーダー。ハイライトとメモを書き出せます。無料・オープンソース。">
 <meta property="og:image" content="https://chengffei.github.io/leaf/images/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -35,8 +35,8 @@
 <meta property="og:locale:alternate" content="de_DE">
 <meta property="og:locale:alternate" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Leaf — 本棚のいらない Mac 用電子書籍リーダー、縦書き対応">
-<meta name="twitter:description" content="ダブルクリックで読む。閉じれば終わり。縦書き対応の小さなネイティブ Mac 用電子書籍リーダー。無料・オープンソース。">
+<meta name="twitter:title" content="Leaf — 無料の Mac 用 EPUB・TXT リーダー、縦書き対応">
+<meta name="twitter:description" content="EPUB、MOBI、AZW3、PDF、FB2、CBZ、TXT をダブルクリックで読める、縦書き対応の小さな Mac 用電子書籍リーダー。ハイライトとメモを書き出せます。無料・オープンソース。">
 <meta name="twitter:image" content="https://chengffei.github.io/leaf/images/og.png">
 <link rel="icon" type="image/png" sizes="64x64" href="../images/favicon.png">
 <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
@@ -53,7 +53,25 @@
   "dateModified": "2026-12-21",
   "inLanguage": "ja",
   "url": "https://chengffei.github.io/leaf/ja/",
-  "downloadUrl": "https://github.com/chengffei/leaf/releases/latest/download/Leaf.dmg",
+  "downloadUrl": [
+    "https://github.com/chengffei/leaf/releases/latest/download/Leaf.dmg",
+    "https://github.com/chengffei/leaf/releases/latest/download/Leaf-AppleSilicon.dmg"
+  ],
+  "fileSize": "6 MB",
+  "processorRequirements": "Apple silicon or Intel",
+  "softwareRequirements": "macOS 15 or later",
+  "featureList": [
+    "Opens EPUB, MOBI, AZW3, PDF, FB2, FBZ, CBZ and TXT without conversion",
+    "TXT with automatic encoding detection (UTF-8, GBK, Big5) and chapter detection",
+    "Highlights, notes and bookmarks, exported as Markdown or Kindle My Clippings",
+    "One-step dictionary lookup",
+    "Vertical text for Japanese books",
+    "Any installed font, Literata built in, adjustable size, weight, spacing and margins",
+    "Paper, sepia, e-ink and dark themes",
+    "Time left estimated from your own reading speed",
+    "No library, no account, no sync"
+  ],
+  "releaseNotes": "https://github.com/chengffei/leaf/releases",
   "fileFormat": [
     "application/epub+zip",
     "application/x-mobipocket-ebook",
@@ -77,7 +95,10 @@
     "name": "Felix",
     "url": "https://github.com/chengffei"
   },
-  "codeRepository": "https://github.com/chengffei/leaf"
+  "codeRepository": "https://github.com/chengffei/leaf",
+  "sameAs": [
+    "https://github.com/chengffei/leaf"
+  ]
 }
 </script>
 <script type="application/ld+json">
@@ -148,6 +169,22 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "ありません。Leaf は本をその場で開き、読み込みもコピーもしません。Leaf が覚えるのは各本の読んだ場所だけ。ほかの Mac の書類アプリと同じく、最近のファイルは「ファイル › 最近使った項目を開く」に並びます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mac で TXT の小説を目次付きで読めますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。TXT を Leaf で開くだけです。UTF-8、GBK、Big5 を自動で判別し、「第一章」や Chapter 1 のような見出しが目次になります。固定幅で折り返された行は段落につなぎ直します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Leaf は Intel の Mac でも使えますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。Leaf.dmg は Apple シリコンと Intel の両方で動くユニバーサル版です。Leaf-AppleSilicon.dmg は Apple シリコン専用の小さい版です。どちらも macOS 15 以降が必要です。"
       }
     }
   ]
@@ -226,7 +263,7 @@
   table.compare td:first-child { color: var(--muted); }
   table.compare th:nth-child(2), table.compare td:nth-child(2) { background: rgba(44, 115, 85, .06); font-weight: 600; }
   table.compare th, table.compare td { padding-left: 18px; padding-right: 18px; }
-  .eyebrow { margin: 0 0 14px; font-size: 15px; font-weight: 600; letter-spacing: .02em; color: var(--green); }
+  .eyebrow { line-height: 1.4; margin: 0 0 14px; font-size: 15px; font-weight: 600; letter-spacing: .02em; color: var(--green); }
   .faq { max-width: 760px; margin: 0 auto; }
   .faq details { background: var(--card); border-radius: 14px; padding: 18px 24px; margin-bottom: 12px; }
   .faq summary { cursor: pointer; font-weight: 600; font-size: 17px; list-style: none; }
@@ -234,7 +271,7 @@
   .faq summary::after { content: "+"; float: right; color: var(--muted); font-weight: 400; }
   .faq details[open] summary::after { content: "–"; }
   .faq p { margin: 10px 0 0; color: var(--muted); font-size: 16px; }
-  h1 {
+  .headline {
     font-size: clamp(40px, 7vw, 68px); line-height: 1.08; letter-spacing: -.02em;
     margin: 0 0 18px; font-weight: 700;
   }
@@ -329,8 +366,8 @@
 
 <header class="hero wrap">
   <img class="icon" src="../images/icon-256.png" width="128" height="128" alt="Leaf app icon">
-  <p class="eyebrow">オープンソースの Mac 用電子書籍リーダー · EPUB · MOBI · AZW3 · PDF · FB2 · CBZ · TXT</p>
-  <h1>ダブルクリックで読む。閉じれば終わり。</h1>
+  <h1 class="eyebrow">オープンソースの Mac 用電子書籍リーダー · EPUB · MOBI · AZW3 · PDF · FB2 · CBZ · TXT</h1>
+  <p class="headline">ダブルクリックで読む。閉じれば終わり。</p>
   <p class="lead">
     
     一冊に一つのウインドウ。本棚はなく、読んだ場所だけ覚えます。縦書きにも対応。
@@ -351,7 +388,7 @@
 
 <div class="wrap">
   <div class="shot">
-    <img src="../images/reading-ja.png" width="1600" height="1106" alt="Leaf で夏目漱石『吾輩は猫である』を縦書きで読む" loading="eager">
+    <img src="../images/reading-ja.webp" width="1600" height="1106" alt="Leaf で夏目漱石『吾輩は猫である』を縦書きで読む" loading="eager" fetchpriority="high" decoding="async">
   </div>
 </div>
 
@@ -443,7 +480,7 @@
       </p>
     </div>
     <div class="shot">
-      <img src="../images/toc-ja.png" width="1600" height="1106" alt="Leaf の目次パネル、縦書きの『吾輩は猫である』" loading="lazy">
+      <img src="../images/toc-ja.webp" width="1600" height="1106" alt="Leaf の目次パネル、縦書きの『吾輩は猫である』" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
@@ -539,6 +576,8 @@
     <details><summary>Kindle で買った本は開けますか？</summary><p>DRM のないファイルだけです。Kindle ストアで購入した本にはたいてい DRM があり、Leaf では開けません。</p></details>
     <details><summary>Leaf は Kindle のアプリですか？</summary><p>いいえ。Leaf は独立したオープンソースプロジェクトで、Amazon とは関係ありません。DRM のない EPUB、MOBI、AZW3 を Mac で読むためのもので、ストアもアカウントもありません。</p></details>
     <details><summary>ライブラリや本棚はありますか？</summary><p>ありません。Leaf は本をその場で開き、読み込みもコピーもしません。Leaf が覚えるのは各本の読んだ場所だけ。ほかの Mac の書類アプリと同じく、最近のファイルは「ファイル › 最近使った項目を開く」に並びます。</p></details>
+    <details><summary>Mac で TXT の小説を目次付きで読めますか？</summary><p>はい。TXT を Leaf で開くだけです。UTF-8、GBK、Big5 を自動で判別し、「第一章」や Chapter 1 のような見出しが目次になります。固定幅で折り返された行は段落につなぎ直します。</p></details>
+    <details><summary>Leaf は Intel の Mac でも使えますか？</summary><p>はい。Leaf.dmg は Apple シリコンと Intel の両方で動くユニバーサル版です。Leaf-AppleSilicon.dmg は Apple シリコン専用の小さい版です。どちらも macOS 15 以降が必要です。</p></details>
   </div>
 </section>
 

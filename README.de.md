@@ -6,7 +6,8 @@
 
 <p align="center">
   Doppelklicken und lesen. Schließen und fertig.<br>
-  Ein kleiner, nativer E-Book-Reader für den Mac. Kostenlos und Open Source.
+  Ein kleiner, nativer E-Book-Reader für den Mac. Kostenlos und Open Source.<br>
+  EPUB, MOBI, AZW3, PDF, FB2, CBZ und TXT, auf Macs mit Apple Silicon und Intel.
 </p>
 
 <p align="center">

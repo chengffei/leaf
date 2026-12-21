@@ -6,7 +6,8 @@
 
 <p align="center">
   Doble clic para leer. Cierra y listo.<br>
-  Un lector de libros electrónicos ligero y nativo para Mac. Gratis y de código abierto.
+  Un lector de libros electrónicos ligero y nativo para Mac. Gratis y de código abierto.<br>
+  EPUB, MOBI, AZW3, PDF, FB2, CBZ y TXT, en Mac con Apple silicon e Intel.
 </p>
 
 <p align="center">
