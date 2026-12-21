@@ -34,6 +34,7 @@
 
 Un libro, una ventana. Haz doble clic en un libro en el Finder y empieza a leer. Cierra la ventana y Leaf se cierra.
 
+- **Rápido, y se va al cerrar.** Abre un libro en un segundo aproximadamente. Cierra la última ventana y Leaf se cierra: sin ⌘Q, nada queda en el Dock.
 - **Sin biblioteca.** Nada que importar, nada que copiar, sin cuenta.
 - **Sigue donde lo dejaste.** Aunque cambies el nombre del archivo o lo muevas.
 - **Como en casa en tu Mac.** Menús nativos, atajos de teclado, Consultar y Traducir. Unos 5 MB.

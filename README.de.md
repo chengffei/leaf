@@ -34,6 +34,7 @@
 
 Ein Buch, ein Fenster. Doppelklicke im Finder auf ein Buch und lies los. Schließt du das Fenster, wird Leaf beendet.
 
+- **Schnell und weg, sobald du schließt.** Öffnet ein Buch in etwa einer Sekunde. Schließe das letzte Fenster, und Leaf ist beendet: kein ⌘Q, nichts bleibt im Dock.
 - **Keine Bibliothek.** Nichts importieren, nichts kopieren, kein Account.
 - **Weiterlesen, wo du warst.** Auch wenn du die Datei umbenennst oder verschiebst.
 - **Zu Hause auf dem Mac.** Native Menüs, Tastaturkurzbefehle, Nachschlagen und Übersetzen. Rund 5 MB.

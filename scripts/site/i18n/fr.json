@@ -115,5 +115,12 @@
  "Can I read TXT novels on a Mac with a table of contents?": "Peut-on lire des romans TXT sur Mac avec une table des matières ?",
  "Yes. Open a TXT file with Leaf. It recognises UTF-8, GBK and Big5 on its own, and turns headings such as Chapter 1, 第一章 or 第一回 into the contents. Hard-wrapped lines are joined back into paragraphs.": "Oui. Ouvrez le fichier TXT avec Leaf. Il reconnaît seul l’UTF-8, le GBK et le Big5, et transforme les titres comme Chapter 1 ou 第一章 en table des matières. Les lignes coupées à largeur fixe sont réunies en paragraphes.",
  "Does Leaf run on Intel Macs?": "Leaf fonctionne-t-il sur les Mac Intel ?",
- "Yes. Leaf.dmg is a universal app for Apple silicon and Intel Macs. Leaf-AppleSilicon.dmg is a smaller download for Apple silicon only. Both need macOS 15 or later.": "Oui. Leaf.dmg est une app universelle pour Mac Apple silicon et Intel. Leaf-AppleSilicon.dmg est un téléchargement plus léger pour Apple silicon uniquement. Les deux demandent macOS 15 ou plus récent."
+ "Yes. Leaf.dmg is a universal app for Apple silicon and Intel Macs. Leaf-AppleSilicon.dmg is a smaller download for Apple silicon only. Both need macOS 15 or later.": "Oui. Leaf.dmg est une app universelle pour Mac Apple silicon et Intel. Leaf-AppleSilicon.dmg est un téléchargement plus léger pour Apple silicon uniquement. Les deux demandent macOS 15 ou plus récent.",
+ "Opens in about a second. Close the window and it quits, no ⌘Q.": "S’ouvre en une seconde environ. Fermez la fenêtre et il quitte, sans ⌘Q.",
+ "Fast, native, gone when you close it.": "Rapide, natif, parti dès que vous fermez.",
+ "Nothing left running. No library, no copies, no account.": "Rien ne reste en arrière-plan. Pas de bibliothèque, pas de copies, pas de compte.",
+ "Quits when you close it": "Quitte à la fermeture",
+ "Close the last window and Leaf quits. No ⌘Q, nothing left in the Dock.": "Fermez la dernière fenêtre et Leaf quitte. Pas de ⌘Q, rien dans le Dock.",
+ "Opens in about a second": "S’ouvre en une seconde",
+ "Native SwiftUI, about 5 MB. Real menus, shortcuts, Look Up and Translate.": "SwiftUI natif, environ 5 Mo. Vrais menus, raccourcis, Recherche et Traduction."
 }

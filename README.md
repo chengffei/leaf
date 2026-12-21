@@ -34,6 +34,7 @@
 
 One book, one window. Double-click a book in Finder and start reading. Close the window and Leaf quits.
 
+- **Fast, and gone when you close it.** Opens a book in about a second. Close the last window and Leaf quits: no ⌘Q, nothing left running in the Dock.
 - **No library.** Nothing to import, nothing copied, no account.
 - **Picks up where you left off.** Even if you rename or move the file.
 - **At home on your Mac.** Native menus, shortcuts, Look Up and Translate. About 5 MB.

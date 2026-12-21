@@ -115,5 +115,12 @@
  "Can I read TXT novels on a Mac with a table of contents?": "Mac에서 TXT 소설을 목차와 함께 읽을 수 있나요?",
  "Yes. Open a TXT file with Leaf. It recognises UTF-8, GBK and Big5 on its own, and turns headings such as Chapter 1, 第一章 or 第一回 into the contents. Hard-wrapped lines are joined back into paragraphs.": "네. TXT 파일을 Leaf로 열면 됩니다. UTF-8, GBK, Big5를 알아서 구분하고, Chapter 1이나 第一章 같은 제목으로 목차를 만듭니다. 고정 폭으로 줄바꿈된 줄은 문단으로 다시 잇습니다.",
  "Does Leaf run on Intel Macs?": "Leaf는 Intel Mac에서도 실행되나요?",
- "Yes. Leaf.dmg is a universal app for Apple silicon and Intel Macs. Leaf-AppleSilicon.dmg is a smaller download for Apple silicon only. Both need macOS 15 or later.": "네. Leaf.dmg는 Apple 실리콘과 Intel Mac 모두에서 실행되는 유니버설 앱입니다. Leaf-AppleSilicon.dmg는 Apple 실리콘 전용의 더 작은 다운로드입니다. 둘 다 macOS 15 이상이 필요합니다."
+ "Yes. Leaf.dmg is a universal app for Apple silicon and Intel Macs. Leaf-AppleSilicon.dmg is a smaller download for Apple silicon only. Both need macOS 15 or later.": "네. Leaf.dmg는 Apple 실리콘과 Intel Mac 모두에서 실행되는 유니버설 앱입니다. Leaf-AppleSilicon.dmg는 Apple 실리콘 전용의 더 작은 다운로드입니다. 둘 다 macOS 15 이상이 필요합니다.",
+ "Opens in about a second. Close the window and it quits, no ⌘Q.": "약 1초 만에 열리고, 창을 닫으면 종료됩니다. ⌘Q가 필요 없습니다.",
+ "Fast, native, gone when you close it.": "빠르고, 네이티브이고, 닫으면 끝.",
+ "Nothing left running. No library, no copies, no account.": "백그라운드에 아무것도 남지 않습니다. 라이브러리도, 복사본도, 계정도 없습니다.",
+ "Quits when you close it": "닫으면 종료",
+ "Close the last window and Leaf quits. No ⌘Q, nothing left in the Dock.": "마지막 창을 닫으면 Leaf가 종료됩니다. ⌘Q도, Dock에 남는 것도 없습니다.",
+ "Opens in about a second": "약 1초 만에 열림",
+ "Native SwiftUI, about 5 MB. Real menus, shortcuts, Look Up and Translate.": "네이티브 SwiftUI, 약 5 MB. 진짜 메뉴, 단축키, 찾아보기와 번역."
 }

@@ -115,5 +115,12 @@
  "Can I read TXT novels on a Mac with a table of contents?": "Mac 上怎麼看 TXT 小說，還能有目錄？",
  "Yes. Open a TXT file with Leaf. It recognises UTF-8, GBK and Big5 on its own, and turns headings such as Chapter 1, 第一章 or 第一回 into the contents. Hard-wrapped lines are joined back into paragraphs.": "用 Leaf 打開 TXT 就行。UTF-8、GBK、Big5 編碼自動辨識，「第一章」「第一回」、Chapter 1 這類標題自動生成目錄，硬換行的段落會接回來。",
  "Does Leaf run on Intel Macs?": "Leaf 能在 Intel 的 Mac 上用嗎？",
- "Yes. Leaf.dmg is a universal app for Apple silicon and Intel Macs. Leaf-AppleSilicon.dmg is a smaller download for Apple silicon only. Both need macOS 15 or later.": "能。Leaf.dmg 是通用版，Apple 晶片和 Intel 的 Mac 都能用；Leaf-AppleSilicon.dmg 只適配 Apple 晶片，下載更小。兩者都需要 macOS 15 或以上。"
+ "Yes. Leaf.dmg is a universal app for Apple silicon and Intel Macs. Leaf-AppleSilicon.dmg is a smaller download for Apple silicon only. Both need macOS 15 or later.": "能。Leaf.dmg 是通用版，Apple 晶片和 Intel 的 Mac 都能用；Leaf-AppleSilicon.dmg 只適配 Apple 晶片，下載更小。兩者都需要 macOS 15 或以上。",
+ "Opens in about a second. Close the window and it quits, no ⌘Q.": "約一秒打開，關窗就結束，不必 ⌘Q。",
+ "Fast, native, gone when you close it.": "快，原生，關窗就走。",
+ "Nothing left running. No library, no copies, no account.": "讀完不在背景留著。不建書庫，不複製檔案，不用帳號。",
+ "Quits when you close it": "關窗即結束",
+ "Close the last window and Leaf quits. No ⌘Q, nothing left in the Dock.": "關掉最後一個視窗，Leaf 就結束。不必 ⌘Q，Dock 裡不留著。",
+ "Opens in about a second": "約一秒打開",
+ "Native SwiftUI, about 5 MB. Real menus, shortcuts, Look Up and Translate.": "原生 SwiftUI，約 5 MB。系統選單、快速鍵、查詢與翻譯都是 Mac 原生。"
 }

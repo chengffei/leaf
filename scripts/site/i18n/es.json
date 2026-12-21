@@ -115,5 +115,12 @@
  "Can I read TXT novels on a Mac with a table of contents?": "¿Puedo leer novelas TXT en el Mac con índice?",
  "Yes. Open a TXT file with Leaf. It recognises UTF-8, GBK and Big5 on its own, and turns headings such as Chapter 1, 第一章 or 第一回 into the contents. Hard-wrapped lines are joined back into paragraphs.": "Sí. Abre el archivo TXT con Leaf. Reconoce solo UTF-8, GBK y Big5, y convierte títulos como Chapter 1 o 第一章 en el índice. Las líneas cortadas a ancho fijo se vuelven a unir en párrafos.",
  "Does Leaf run on Intel Macs?": "¿Leaf funciona en Mac con Intel?",
- "Yes. Leaf.dmg is a universal app for Apple silicon and Intel Macs. Leaf-AppleSilicon.dmg is a smaller download for Apple silicon only. Both need macOS 15 or later.": "Sí. Leaf.dmg es una app universal para Mac con Apple silicon e Intel. Leaf-AppleSilicon.dmg es una descarga más ligera solo para Apple silicon. Ambas requieren macOS 15 o posterior."
+ "Yes. Leaf.dmg is a universal app for Apple silicon and Intel Macs. Leaf-AppleSilicon.dmg is a smaller download for Apple silicon only. Both need macOS 15 or later.": "Sí. Leaf.dmg es una app universal para Mac con Apple silicon e Intel. Leaf-AppleSilicon.dmg es una descarga más ligera solo para Apple silicon. Ambas requieren macOS 15 o posterior.",
+ "Opens in about a second. Close the window and it quits, no ⌘Q.": "Se abre en un segundo aproximadamente. Cierra la ventana y se cierra, sin ⌘Q.",
+ "Fast, native, gone when you close it.": "Rápido, nativo y se va al cerrar.",
+ "Nothing left running. No library, no copies, no account.": "Nada queda en segundo plano. Sin biblioteca, sin copias, sin cuenta.",
+ "Quits when you close it": "Se cierra al cerrar",
+ "Close the last window and Leaf quits. No ⌘Q, nothing left in the Dock.": "Cierra la última ventana y Leaf se cierra. Sin ⌘Q, nada queda en el Dock.",
+ "Opens in about a second": "Se abre en un segundo",
+ "Native SwiftUI, about 5 MB. Real menus, shortcuts, Look Up and Translate.": "SwiftUI nativo, unos 5 MB. Menús reales, atajos, Consultar y Traducir."
 }

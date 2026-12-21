@@ -34,6 +34,7 @@
 
 Un livre, une fenêtre. Double-cliquez sur un livre dans le Finder et commencez à lire. Fermez la fenêtre, et Leaf se ferme aussi.
 
+- **Rapide, et parti dès que vous fermez.** Ouvre un livre en une seconde environ. Fermez la dernière fenêtre et Leaf quitte : pas de ⌘Q, rien ne reste dans le Dock.
 - **Pas de bibliothèque.** Rien à importer, aucune copie, aucun compte.
 - **Reprenez là où vous en étiez.** Même si vous renommez ou déplacez le fichier.
 - **Pensée pour le Mac.** Menus natifs, raccourcis, Rechercher et Traduire. Environ 5 Mo.
