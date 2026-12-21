@@ -1069,9 +1069,18 @@ try {
   post({ type: 'toc', items: flatTOC(book.toc) })
 
   const cfi = query.get('cfi')
-  await view.init({ lastLocation: cfi || null, showTextStart: true })
+  const firstSection = () => view.goTo(Math.max(0, book.sections.findIndex(s => s.linear !== 'no')))
+  try {
+    await view.init({ lastLocation: cfi || null, showTextStart: true })
+  } catch (e) {
+    // 存的位置对不上这本书现在的结构（TXT 分章规则改过、书文件被换过）时 foliate 会抛错；
+    // 不该因此整本打不开，记一笔再从头开
+    if (!cfi) throw e
+    post({ type: 'error', message: `saved position unusable, opening at start: ${e?.message ?? e}` })
+    await firstSection()
+  }
   // 存的位置失效、或书里的「正文起点」解析不了时 foliate 会静默留白，退回第一节
-  if (!view.lastLocation) await view.goTo(Math.max(0, book.sections.findIndex(s => s.linear !== 'no')))
+  if (!view.lastLocation) await firstSection()
   post({
     type: 'ready',
     title,
