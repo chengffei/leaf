@@ -344,12 +344,12 @@ globalThis.leaf = {
     view.clearSearch()
     const colors = Object.keys(HIGHLIGHT)
     for (const [i, { cfi, text, chapter }] of cfis.entries()) {
-      const a = { id: crypto.randomUUID(), kind: 'highlight', cfi, text, note: i % 5 === 0 ? `note ${i}` : '', color: colors[i % 4], chapter: (chapter ?? '').trim(), location: i, created: new Date().toISOString() }
+      const a = { id: newID(), kind: 'highlight', cfi, text, note: i % 5 === 0 ? `note ${i}` : '', color: colors[i % 4], chapter: (chapter ?? '').trim(), location: i, created: new Date().toISOString() }
       await resolveIndex(a)
       annots.set(cfi, a)
       postAnnot('add', a)
       if (i < b) {
-        const bm = { ...a, id: crypto.randomUUID(), kind: 'bookmark', cfi: CFI.collapse(cfi), note: '', color: '' } // 收成点 CFI，避开同键
+        const bm = { ...a, id: newID(), kind: 'bookmark', cfi: CFI.collapse(cfi), note: '', color: '' } // 收成点 CFI，避开同键
         await resolveIndex(bm)
         annots.set(bm.cfi, bm)
         postAnnot('add', bm)
@@ -782,6 +782,8 @@ const fetchBook = async url => {
 // Swift 侧按书的内容哈希存 JSON；这里只管画、弹小条、回报
 const HIGHLIGHT = { yellow: '#ffd60a', green: '#30d158', blue: '#64d2ff', pink: '#ff6482' }
 const annots = new Map() // cfi → { id, kind, cfi, text, note, color, chapter, location, created, index }
+// Swift 的 uuidString 是大写，删除和排序都按字符串比，这里也用大写
+const newID = () => crypto.randomUUID().toUpperCase()
 const byId = id => [...annots.values()].find(a => a.id === id)
 const postAnnot = (action, a) => {
   const { index, point, ...item } = a
@@ -874,7 +876,7 @@ const makeHighlight = async (color, withNote) => {
   const existed = Boolean(a)
   if (a) { a.color = color; removeOverlay(a) }
   else {
-    a = { id: crypto.randomUUID(), kind: 'highlight', cfi, text, note: '', color, chapter: '', location: lastLocation?.location?.current ?? 0, created: new Date().toISOString(), index: content.index }
+    a = { id: newID(), kind: 'highlight', cfi, text, note: '', color, chapter: '', location: lastLocation?.location?.current ?? 0, created: new Date().toISOString(), index: content.index }
     annots.set(cfi, a)
   }
   const { label } = await addOverlay(a) ?? {}
@@ -1013,7 +1015,7 @@ const toggleBookmark = async () => {
   } else {
     const loc = view.lastLocation
     if (!loc?.cfi) return
-    const a = { id: crypto.randomUUID(), kind: 'bookmark', cfi: loc.cfi, text: pageText(), note: '', color: '', chapter: (loc.tocItem?.label ?? '').trim(), location: loc.location?.current ?? 0, created: new Date().toISOString() }
+    const a = { id: newID(), kind: 'bookmark', cfi: loc.cfi, text: pageText(), note: '', color: '', chapter: (loc.tocItem?.label ?? '').trim(), location: loc.location?.current ?? 0, created: new Date().toISOString() }
     await resolveIndex(a)
     annots.set(a.cfi, a)
     postAnnot('add', a)
