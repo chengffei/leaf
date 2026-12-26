@@ -36,17 +36,45 @@ enum AnnotationStore {
         let e = JSONEncoder(); e.dateEncodingStrategy = .iso8601; e.outputFormatting = [.prettyPrinted, .sortedKeys]; return e
     }()
 
-    static func load(_ bookID: String) -> [Annotation] {
-        guard let data = try? Data(contentsOf: file(bookID)) else { return [] }
-        return (try? decoder.decode([Annotation].self, from: data)) ?? []
+    enum LoadResult {
+        case ok([Annotation])
+        /// 内容坏了：原文件已挪到 backup，能认出来的几条照常给出
+        case recovered([Annotation], backup: URL)
+        /// 读不出来、也没能备份：这本书不能再存，免得把原文件盖掉
+        case unreadable(URL)
+    }
+
+    /// 逐条解码，坏的那条跳过
+    private struct Lossy: Decodable {
+        let value: Annotation?
+        init(from decoder: any Decoder) throws { value = try? Annotation(from: decoder) }
+    }
+
+    static func load(_ bookID: String) -> LoadResult {
+        let url = file(bookID)
+        let data: Data
+        do { data = try Data(contentsOf: url) }
+        catch CocoaError.fileReadNoSuchFile { return .ok([]) }
+        catch { return .unreadable(url) }
+        if let items = try? decoder.decode([Annotation].self, from: data) { return .ok(items) }
+        let backup = directory.appendingPathComponent("\(bookID).damaged-\(Int(Date().timeIntervalSince1970))")
+        let items = ((try? decoder.decode([Lossy].self, from: data)) ?? []).compactMap(\.value)
+        do {
+            try FileManager.default.moveItem(at: url, to: backup)
+            try save(items, for: bookID)
+        } catch { return .unreadable(url) }
+        return .recovered(items, backup: backup)
     }
 
     /// 空列表就删文件，不留空壳
-    static func save(_ items: [Annotation], for bookID: String) {
+    static func save(_ items: [Annotation], for bookID: String) throws {
         let url = file(bookID)
-        if items.isEmpty { try? FileManager.default.removeItem(at: url); return }
-        try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        if let data = try? encoder.encode(items) { try? data.write(to: url, options: .atomic) }
+        if items.isEmpty {
+            do { try FileManager.default.removeItem(at: url) } catch CocoaError.fileNoSuchFile {}
+            return
+        }
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        try encoder.encode(items).write(to: url, options: .atomic)
     }
 
     /// 有标注的书有几本

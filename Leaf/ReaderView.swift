@@ -42,6 +42,7 @@ struct ReaderView: NSViewRepresentable {
             url.queryItems?.append(URLQueryItem(name: "format", value: book.format))
             url.queryItems?.append(URLQueryItem(name: "title", value: book.title))
         }
+        if book.isText { url.queryItems?.append(URLQueryItem(name: "text", value: "1")) }
         if let cfi = ReadingPosition.load(book.id) {
             url.queryItems?.append(URLQueryItem(name: "cfi", value: cfi))
         }
@@ -116,6 +117,8 @@ struct ReaderView: NSViewRepresentable {
                 case "remove": model.removed(item.id)
                 default: model.add(item)
                 }
+            case "relocated":
+                model.relocate(body["items"] as? [[String: Any]] ?? [])
             case "copy":
                 if let text = body["text"] as? String, !text.isEmpty {
                     NSPasteboard.general.clearContents()

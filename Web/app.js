@@ -5,6 +5,7 @@ import { Overlayer } from './foliate/overlayer.js'
 import * as CFI from './foliate/epubcfi.js'
 import { STRINGS } from './strings.js'
 import { chunkSections } from './chunks.js'
+import { relocateAnnotations } from './relocate.js'
 import { makeReadAloud, SPEAK_KEY } from './readaloud.js'
 
 const $ = s => document.querySelector(s)
@@ -629,7 +630,9 @@ const openGoTo = () => {
   $('#goto').hidden = false
   const input = $('#goto-input')
   input.value = ''
-  input.placeholder = lastLocation?.location ? t('Percent, or location 1 to %@', lastLocation.location.total) : t('Percent')
+  const total = lastLocation?.location?.total ?? 0
+  input.placeholder = total && progressMode === 'location' ? t('Location 1 to %@, or a percentage like 50%', total)
+    : total > 100 ? t('Percent, or location 101 to %@', total) : t('Percent')
   input.focus()
 }
 const closeGoTo = () => {
@@ -649,9 +652,10 @@ $('#goto-input').addEventListener('keydown', e => {
   const raw = e.target.value.trim()
   const n = parseFloat(raw)
   if (Number.isNaN(n)) return
-  // 带 % 或不超过 100 当百分比；更大的数当位置号
+  // 带 % 是百分比，超过 100 是位置号；100 以内两可，看右下角：正显示位置就当位置号，否则当百分比
   const total = lastLocation?.location?.total ?? 0
-  const f = raw.endsWith('%') || n <= 100 && !(total && n > 100) ? n / 100 : total ? n / total : NaN
+  const isLocation = !/[%％]$/.test(raw) && (n > 100 || total && progressMode === 'location')
+  const f = !isLocation ? n / 100 : total ? n / total : NaN
   if (Number.isNaN(f)) return
   closeGoTo()
   jumpToFraction(f)
@@ -801,10 +805,18 @@ view.addEventListener('create-overlay', e => {
   for (const a of annots.values()) if (a.kind === 'highlight' && a.index === e.detail.index) jobs.push(addOverlay(a))
   if (jobs.length) Promise.all(jobs).then(() => perf('createOverlay', t0, { index: e.detail.index, drawn: jobs.length }))
 })
+let annotsRun = 0
 const setAnnotations = async list => {
   const t0 = performance.now()
   for (const a of annots.values()) if (a.kind === 'highlight' && loadedIndices().has(a.index)) removeOverlay(a)
   annots.clear()
+  const run = ++annotsRun
+  if (query.has('text') && list?.length) {
+    const moved = await relocateAnnotations(view, list)
+    if (run !== annotsRun) return // 等的时候又推来了新的一份
+    if (moved.length) post({ type: 'relocated', items: moved.map(({ id, cfi, chapter }) => ({ id, cfi, chapter })) })
+    perf('relocateAnnotations', t0, { count: list.length, moved: moved.length })
+  }
   for (const a of list ?? []) annots.set(a.cfi, a)
   await Promise.all([...annots.values()].map(resolveIndex))
   // 解析期间可能已经建好了当前节的画层（create-overlay 那时还不知道 index），这里补画

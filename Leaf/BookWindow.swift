@@ -559,6 +559,7 @@ struct ReaderCommands: Commands {
 
     var body: some Commands {
         CommandGroup(after: .appInfo) {
+            Button("Check for Updates…") { UpdateChecker.check() }
             Button("Star Leaf on GitHub…") { StarPrompt.openRepository() }
         }
         // 侧栏只有目录这一种用途，不再挂系统的「显示边栏」，免得两个菜单项管同一件事

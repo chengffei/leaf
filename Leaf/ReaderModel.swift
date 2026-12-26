@@ -206,8 +206,52 @@ final class ReaderModel {
 
     /// 开书时从磁盘读，推给页面画出来
     func loadAnnotations() {
-        annotations = AnnotationStore.load(bookID)
+        // 换排版方向会重开页面、再走到这里：磁盘上不是最新的（存失败过、或不许存）就用内存里的
+        if canSaveAnnotations && !saveFailed {
+            switch AnnotationStore.load(bookID) {
+            case .ok(let items): annotations = items
+            case .recovered(let items, let backup):
+                annotations = items
+                warn(String(localized: "Some notes and highlights couldn’t be read"),
+                     String(localized: "Leaf recovered what it could and kept the original file."), reveal: backup)
+            case .unreadable(let file):
+                canSaveAnnotations = false
+                warn(String(localized: "Notes and highlights couldn’t be read"),
+                     String(localized: "Leaf left the file as it is. New notes in this book won’t be saved."), reveal: file)
+            }
+        }
         pushAnnotations()
+    }
+
+    /// 标注文件读不出来时为 false：一存就会盖掉原文件
+    @ObservationIgnored private var canSaveAnnotations = true
+    /// 上次没存上：只提示一次，存上了再重新计
+    @ObservationIgnored private var saveFailed = false
+
+    private func warn(_ title: String, _ message: String, reveal: URL? = nil) {
+        let alert = NSAlert()
+        alert.alertStyle = .warning
+        alert.messageText = title
+        alert.informativeText = message
+        if let reveal {
+            alert.addButton(withTitle: String(localized: "OK"))
+            alert.addButton(withTitle: String(localized: "Show in Finder"))
+            let show = { (response: NSApplication.ModalResponse) in
+                if response == .alertSecondButtonReturn { NSWorkspace.shared.activateFileViewerSelecting([reveal]) }
+            }
+            if let window = webView?.window { alert.beginSheetModal(for: window, completionHandler: show) } else { show(alert.runModal()) }
+        } else if let window = webView?.window { alert.beginSheetModal(for: window) } else { alert.runModal() }
+    }
+
+    /// TXT 的分章规则改过，标注按原文重新找到了位置（relocate.js）
+    func relocate(_ items: [[String: Any]]) {
+        for item in items {
+            guard let id = (item["id"] as? String).flatMap(UUID.init(uuidString:)), let cfi = item["cfi"] as? String,
+                  let i = annotations.firstIndex(where: { $0.id == id }) else { continue }
+            annotations[i].cfi = cfi
+            annotations[i].chapter = item["chapter"] as? String ?? annotations[i].chapter
+        }
+        sortAndSave()
     }
 
     private func pushAnnotations() {
@@ -249,7 +293,14 @@ final class ReaderModel {
     }
 
     private func sortAndSave() {
-        AnnotationStore.save(annotations, for: bookID)
+        guard canSaveAnnotations else { return }
+        do {
+            try AnnotationStore.save(annotations, for: bookID)
+            saveFailed = false
+        } catch {
+            if !saveFailed { warn(String(localized: "Notes and highlights couldn’t be saved"), error.localizedDescription) }
+            saveFailed = true
+        }
     }
 
     /// 导出：Markdown 或 Kindle 的 My Clippings，走系统存储面板
@@ -265,13 +316,17 @@ final class ReaderModel {
             let text = clippings
                 ? AnnotationExport.clippings(annotations, title: title, author: author)
                 : AnnotationExport.markdown(annotations, title: title, author: author)
-            try? text.write(to: url, atomically: true, encoding: .utf8)
+            do { try text.write(to: url, atomically: true, encoding: .utf8) }
+            catch { NSAlert(error: error).runModal() }
         }
     }
 
     /// 设置里删光了：清内存并让页面擦掉
     func annotationsDeleted() {
         annotations = []
+        // 文件已经删了，读不出来的那份也不在了，可以重新存
+        canSaveAnnotations = true
+        saveFailed = false
         pushAnnotations()
     }
 
