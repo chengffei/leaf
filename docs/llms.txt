@@ -20,6 +20,8 @@ Leaf is built with SwiftUI and WebKit and uses foliate-js to parse and paginate 
 - Highlights and notes: select text to highlight (yellow, green, blue, pink) and attach a note; ⌘D bookmarks the page; the Notes panel (⇧⌘N) lists them by chapter
 - Export: Markdown, or Kindle’s My Clippings.txt format (works with Readwise, Obsidian Kindle plugins and Clippings.io)
 - Look Up: select a word and press ⌃⌘D, or use the bar above the selection; uses the macOS dictionary, offline
+- Read aloud: ⇧⌘R reads from the current page with the macOS system voice, highlights each sentence and turns pages; adjustable speed; not available for PDF or CBZ
+- Updates: checked only when you choose Leaf › Check for Updates…; nothing runs in the background
 - About the book: the description from the book’s metadata is shown at the top of the panel
 - Typography: any installed font or original / sans / serif, size 80–200%, five weight levels, line / paragraph / letter spacing, margins, text width, one or two columns, justified or left; built-in Literata font; built-in presets Compact / Standard / Large / Low Vision / E-ink plus custom presets
 - Override the book’s styles (on by default): font sizes a book fixes in px or pt follow the size setting, and the book’s text and background colors give way to the theme

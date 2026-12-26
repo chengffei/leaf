@@ -56,6 +56,7 @@
 - **ハイライトとメモ。** テキストを選択して 4 色から選ぶとハイライトになり、メモも付けられます。`⌘D` でページをブックマーク。「メモ」パネル（`⇧⌘N`）に章ごとに一覧表示。
 - **書き出し。** Markdown、または Kindle の My Clippings 形式。Readwise や Obsidian でそのまま使えます。
 - **ワンステップで調べる。** 単語を選択して `⌃⌘D`、または選択範囲の上に出るバーの「調べる」。
+- **読み上げ。** `⇧⌘R` で今のページから Mac の音声で読み上げます。読んでいる文をハイライトし、ページも自動でめくります。PDF とコミックには対応していません。
 - **本について。** 本のメタデータにある紹介文をパネルの先頭に表示。
 - **縦書き。** 縦書きの本はそのまま縦書きで開き、次のページは左側。設定の「レイアウト › 組み方向」で、どの本も縦書きや横書きに固定できます。
 - **8 つの言語。** 英語、簡体字中国語、繁体字中国語、日本語、韓国語、フランス語、ドイツ語、スペイン語。
@@ -86,6 +87,8 @@ brew install --cask leaf
 
 macOS 15 以降が必要です。[Leaf.dmg](https://github.com/chengffei/leaf/releases/latest/download/Leaf.dmg) は Apple シリコンと Intel の両方で動きます。Apple シリコン専用の小さい版は [Leaf-AppleSilicon.dmg](https://github.com/chengffei/leaf/releases/latest/download/Leaf-AppleSilicon.dmg) です。
 
+新しいバージョンの有無は「Leaf › アップデートを確認…」で調べられます。Leaf が自動で確認することはありません。
+
 ## ショートカット
 
 | 操作 | キー |
@@ -101,6 +104,7 @@ macOS 15 以降が必要です。[Leaf.dmg](https://github.com/chengffei/leaf/re
 | ブックマーク | `⌘D` |
 | メモ | `⇧⌘N` |
 | 調べる | `⌃⌘D` |
+| 読み上げ・一時停止 | `⇧⌘R` |
 
 ## ソースからビルド
 

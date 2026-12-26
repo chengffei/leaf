@@ -56,6 +56,7 @@ Un livre, une fenêtre. Double-cliquez sur un livre dans le Finder et commencez 
 - **Surlignages et notes.** Sélectionnez du texte, choisissez une des quatre couleurs et ajoutez une note. `⌘D` pose un signet sur la page. Le panneau Notes (`⇧⌘N`) liste tout par chapitre.
 - **Export.** En Markdown, ou au format My Clippings de Kindle pour Readwise et Obsidian.
 - **Recherche d’un mot en une étape.** Sélectionnez un mot et appuyez sur `⌃⌘D`, ou utilisez la barre qui apparaît au-dessus de la sélection.
+- **Lecture à voix haute.** `⇧⌘R` lit à partir de la page affichée avec la voix de votre Mac, surligne chaque phrase et tourne les pages. Ne fonctionne pas avec les PDF ni les bandes dessinées.
 - **À propos du livre.** La description tirée des métadonnées du livre, en tête du panneau.
 - **Texte vertical.** Les livres japonais composés verticalement s’ouvrent ainsi, page suivante à gauche. Réglages › Mise en page › Sens d’écriture force le vertical ou l’horizontal pour n’importe quel livre.
 - **Huit langues.** Anglais, chinois simplifié, chinois traditionnel, japonais, coréen, français, allemand et espagnol.
@@ -86,6 +87,8 @@ brew install --cask leaf
 
 Nécessite macOS 15 ou une version ultérieure. [Leaf.dmg](https://github.com/chengffei/leaf/releases/latest/download/Leaf.dmg) fonctionne sur Apple silicon et Intel ; [Leaf-AppleSilicon.dmg](https://github.com/chengffei/leaf/releases/latest/download/Leaf-AppleSilicon.dmg) est une version plus légère pour Apple silicon uniquement.
 
+Pour savoir si une nouvelle version est disponible, choisissez **Leaf › Rechercher les mises à jour…**. Leaf ne vérifie jamais de lui-même.
+
 ## Raccourcis
 
 | Action | Touches |
@@ -101,6 +104,7 @@ Nécessite macOS 15 ou une version ultérieure. [Leaf.dmg](https://github.com/ch
 | Signet | `⌘D` |
 | Notes | `⇧⌘N` |
 | Rechercher | `⌃⌘D` |
+| Lire à voix haute ou mettre en pause | `⇧⌘R` |
 
 ## Compiler depuis les sources
 

@@ -56,6 +56,7 @@
 - **하이라이트와 메모.** 텍스트를 선택하고 네 가지 색 중 하나를 고르면 하이라이트가 되고 메모를 붙일 수 있습니다. `⌘D`로 페이지를 책갈피에 추가합니다. 메모 패널(`⇧⌘N`)에 장별로 모두 표시됩니다.
 - **내보내기.** Markdown 또는 Kindle의 My Clippings 형식으로 저장해 Readwise와 Obsidian에서 바로 씁니다.
 - **한 번에 단어 찾아보기.** 단어를 선택하고 `⌃⌘D`를 누르거나, 선택 영역 위에 나타나는 막대의 찾아보기를 누릅니다.
+- **소리 내어 읽기.** `⇧⌘R`을 누르면 현재 페이지부터 Mac의 음성으로 읽어 줍니다. 읽는 문장을 강조하고 페이지도 자동으로 넘깁니다. PDF와 만화는 지원하지 않습니다.
 - **책 소개.** 책 메타데이터의 소개를 패널 맨 위에 표시합니다.
 - **세로쓰기.** 세로쓰기로 만든 책은 그대로 세로로 열리고 다음 페이지는 왼쪽에 있습니다. 설정 › 레이아웃 › 쓰기 방향에서 어떤 책이든 세로 또는 가로로 고정할 수 있습니다.
 - **8개 언어.** 영어, 중국어 간체, 중국어 번체, 일본어, 한국어, 프랑스어, 독일어, 스페인어.
@@ -86,6 +87,8 @@ brew install --cask leaf
 
 macOS 15 이상이 필요합니다. [Leaf.dmg](https://github.com/chengffei/leaf/releases/latest/download/Leaf.dmg)는 Apple 실리콘과 Intel 모두에서 실행됩니다. Apple 실리콘 전용의 더 작은 버전은 [Leaf-AppleSilicon.dmg](https://github.com/chengffei/leaf/releases/latest/download/Leaf-AppleSilicon.dmg)입니다.
 
+새 버전이 있는지 보려면 ‘Leaf › 업데이트 확인…’을 선택하세요. Leaf가 스스로 확인하는 일은 없습니다.
+
 ## 단축키
 
 | 동작 | 키 |
@@ -101,6 +104,7 @@ macOS 15 이상이 필요합니다. [Leaf.dmg](https://github.com/chengffei/leaf
 | 책갈피 | `⌘D` |
 | 메모 | `⇧⌘N` |
 | 찾아보기 | `⌃⌘D` |
+| 소리 내어 읽기 또는 일시 정지 | `⇧⌘R` |
 
 ## 소스에서 빌드
 

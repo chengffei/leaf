@@ -56,6 +56,7 @@
 - **高亮与笔记。** 选中文字，选一种颜色就是高亮，可以附笔记。`⌘D` 给当前页加书签。「标注」面板（`⇧⌘N`）按章节列出全部。
 - **导出。** 存成 Markdown，或 Kindle 的 My Clippings 格式，Readwise 和 Obsidian 直接能用。
 - **一步查词。** 选中词按 `⌃⌘D`，或点选区上方小条里的「查询」。
+- **朗读。** `⇧⌘R` 从当前页念起，用 Mac 自带的语音，念到哪句高亮哪句，自动翻页。PDF 和漫画不支持。
 - **关于本书。** 书里元数据的简介，显示在面板顶部。
 - **竖排。** 原书竖排的日文书打开就是竖排，左边是下一页。设置「版式 › 排版方向」可以把任何书强制竖排或横排。
 - **8 种语言。** 英文、简体中文、繁体中文、日文、韩文、法文、德文、西班牙文。
@@ -86,6 +87,8 @@ brew install --cask leaf
 
 需要 macOS 15 或更高版本。[Leaf.dmg](https://github.com/chengffei/leaf/releases/latest/download/Leaf.dmg) 是通用版，Apple 芯片和 Intel 都能用；只用 Apple 芯片可以下更小的 [Leaf-AppleSilicon.dmg](https://github.com/chengffei/leaf/releases/latest/download/Leaf-AppleSilicon.dmg)。
 
+想知道有没有新版本，选「Leaf › 检查更新…」。Leaf 不会自己去查。
+
 ## 快捷键
 
 | 操作 | 按键 |
@@ -101,6 +104,7 @@ brew install --cask leaf
 | 书签 | `⌘D` |
 | 标注 | `⇧⌘N` |
 | 查询 | `⌃⌘D` |
+| 朗读或暂停 | `⇧⌘R` |
 
 ## 从源码构建
 

@@ -56,6 +56,7 @@ Ein Buch, ein Fenster. Doppelklicke im Finder auf ein Buch und lies los. Schlie�
 - **Markierungen und Notizen.** Text auswählen, eine von vier Farben wählen, Notiz anhängen. `⌘D` setzt ein Lesezeichen auf die Seite. Das Notizen-Panel (`⇧⌘N`) listet alles nach Kapiteln.
 - **Export.** Als Markdown oder im My-Clippings-Format von Kindle für Readwise und Obsidian.
 - **Nachschlagen mit einem Schritt.** Wort auswählen und `⌃⌘D` drücken, oder die Leiste über der Auswahl benutzen.
+- **Vorlesen.** `⇧⌘R` liest ab der aktuellen Seite mit der Stimme deines Mac vor, hebt jeden Satz hervor und blättert um. Nicht für PDF und Comics.
 - **Über das Buch.** Die Beschreibung aus den Metadaten des Buchs, oben im Panel.
 - **Vertikaler Text.** Japanische Bücher mit vertikalem Satz öffnen sich so, die nächste Seite liegt links. Einstellungen › Layout › Schreibrichtung erzwingt vertikal oder horizontal für jedes Buch.
 - **Acht Sprachen.** Englisch, vereinfachtes Chinesisch, traditionelles Chinesisch, Japanisch, Koreanisch, Französisch, Deutsch und Spanisch.
@@ -86,6 +87,8 @@ brew install --cask leaf
 
 Erfordert macOS 15 oder neuer. [Leaf.dmg](https://github.com/chengffei/leaf/releases/latest/download/Leaf.dmg) läuft auf Apple Silicon und Intel; [Leaf-AppleSilicon.dmg](https://github.com/chengffei/leaf/releases/latest/download/Leaf-AppleSilicon.dmg) ist eine kleinere Version nur für Apple Silicon.
 
+Ob es eine neue Version gibt, zeigt **Leaf › Nach Updates suchen …**. Von selbst sucht Leaf nie.
+
 ## Tastaturkurzbefehle
 
 | Aktion | Tasten |
@@ -101,6 +104,7 @@ Erfordert macOS 15 oder neuer. [Leaf.dmg](https://github.com/chengffei/leaf/rele
 | Lesezeichen | `⌘D` |
 | Notizen | `⇧⌘N` |
 | Nachschlagen | `⌃⌘D` |
+| Vorlesen oder anhalten | `⇧⌘R` |
 
 ## Aus dem Quellcode bauen
 

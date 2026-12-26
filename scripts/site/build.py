@@ -25,6 +25,7 @@ FEATURES = [
     "TXT with automatic encoding detection (UTF-8, GBK, Big5) and chapter detection",
     "Highlights, notes and bookmarks, exported as Markdown or Kindle My Clippings",
     "One-step dictionary lookup",
+    "Read aloud with the macOS system voice, highlighting each sentence",
     "Vertical text for Japanese books",
     "Any installed font, Literata built in, adjustable size, weight, spacing and margins",
     "Paper, sepia, e-ink and dark themes",

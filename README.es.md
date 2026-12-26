@@ -56,6 +56,7 @@ Un libro, una ventana. Haz doble clic en un libro en el Finder y empieza a leer.
 - **Resaltados y notas.** Selecciona texto, elige uno de cuatro colores y añade una nota. `⌘D` marca la página. El panel de notas (`⇧⌘N`) lo lista todo por capítulo.
 - **Exportar.** En Markdown o en el formato My Clippings de Kindle, para Readwise y Obsidian.
 - **Consultar en un solo paso.** Selecciona una palabra y pulsa `⌃⌘D`, o usa la barra que aparece sobre la selección.
+- **Leer en voz alta.** `⇧⌘R` lee desde la página actual con la voz de tu Mac, resalta cada frase y pasa las páginas. No funciona con PDF ni cómics.
 - **Sobre el libro.** La descripción de los metadatos del libro, en la cabecera del panel.
 - **Texto vertical.** Los libros japoneses compuestos en vertical se abren así, con la página siguiente a la izquierda. Ajustes › Diseño › Dirección del texto fuerza vertical u horizontal en cualquier libro.
 - **Ocho idiomas.** Inglés, chino simplificado, chino tradicional, japonés, coreano, francés, alemán y español.
@@ -86,6 +87,8 @@ brew install --cask leaf
 
 Requiere macOS 15 o posterior. [Leaf.dmg](https://github.com/chengffei/leaf/releases/latest/download/Leaf.dmg) funciona en Apple silicon e Intel; [Leaf-AppleSilicon.dmg](https://github.com/chengffei/leaf/releases/latest/download/Leaf-AppleSilicon.dmg) es una versión más ligera solo para Apple silicon.
 
+Para saber si hay una versión nueva, elige **Leaf › Buscar actualizaciones…**. Leaf nunca lo comprueba por su cuenta.
+
 ## Atajos de teclado
 
 | Acción | Teclas |
@@ -101,6 +104,7 @@ Requiere macOS 15 o posterior. [Leaf.dmg](https://github.com/chengffei/leaf/rele
 | Marcador | `⌘D` |
 | Notas | `⇧⌘N` |
 | Consultar | `⌃⌘D` |
+| Leer en voz alta o pausar | `⇧⌘R` |
 
 ## Compilar desde el código fuente
 

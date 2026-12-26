@@ -56,6 +56,7 @@
 - **螢光標示與筆記。** 選取文字，選一種顏色就是標示，可以附筆記。`⌘D` 為目前頁面加入書籤。「標註」面板（`⇧⌘N`）按章節列出全部。
 - **匯出。** 存成 Markdown，或 Kindle 的 My Clippings 格式，Readwise 和 Obsidian 直接能用。
 - **一步查詢。** 選取字詞按 `⌃⌘D`，或點選取範圍上方小條裡的「查詢」。
+- **朗讀。** `⇧⌘R` 從目前頁面唸起，用 Mac 內建的語音，唸到哪句標示哪句，自動翻頁。PDF 和漫畫不支援。
 - **關於本書。** 書裡後設資料的簡介，顯示在面板頂部。
 - **直排。** 原書直排的日文書打開就是直排，左邊是下一頁。設定「版面 › 排版方向」可以把任何書強制直排或橫排。
 - **8 種語言。** 英文、簡體中文、繁體中文、日文、韓文、法文、德文、西班牙文。
@@ -86,6 +87,8 @@ brew install --cask leaf
 
 需要 macOS 15 或以上版本。[Leaf.dmg](https://github.com/chengffei/leaf/releases/latest/download/Leaf.dmg) 是通用版，Apple 晶片和 Intel 都能用；只用 Apple 晶片可以下載更小的 [Leaf-AppleSilicon.dmg](https://github.com/chengffei/leaf/releases/latest/download/Leaf-AppleSilicon.dmg)。
 
+想知道有沒有新版本，選「Leaf › 檢查更新⋯」。Leaf 不會自己去查。
+
 ## 快速鍵
 
 | 動作 | 按鍵 |
@@ -101,6 +104,7 @@ brew install --cask leaf
 | 書籤 | `⌘D` |
 | 標註 | `⇧⌘N` |
 | 查詢 | `⌃⌘D` |
+| 朗讀或暫停 | `⇧⌘R` |
 
 ## 從原始碼建置
 

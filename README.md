@@ -56,6 +56,7 @@ One book, one window. Double-click a book in Finder and start reading. Close the
 - **Highlights and notes.** Select text to highlight it in one of four colors and add a note. `⌘D` bookmarks the page. The Notes panel (`⇧⌘N`) lists everything by chapter.
 - **Export.** Save your notes as Markdown, or in Kindle’s My Clippings format for Readwise and Obsidian.
 - **Look up in one step.** Select a word and press `⌃⌘D`, or use the bar that appears above the selection.
+- **Read aloud.** `⇧⌘R` reads from the current page with your Mac’s voice, highlights each sentence and turns the pages. Not for PDF or comics.
 - **About the book.** The description from the book’s metadata, at the top of the panel.
 - **Vertical text.** Japanese books set for vertical writing open that way, with the next page on the left. Settings › Layout › Writing Direction can force vertical or horizontal for any book.
 - **Eight languages.** English, Simplified Chinese, Traditional Chinese, Japanese, Korean, French, German and Spanish.
@@ -86,6 +87,8 @@ brew install --cask leaf
 
 Requires macOS 15 or later. [Leaf.dmg](https://github.com/chengffei/leaf/releases/latest/download/Leaf.dmg) runs on Apple silicon and Intel; [Leaf-AppleSilicon.dmg](https://github.com/chengffei/leaf/releases/latest/download/Leaf-AppleSilicon.dmg) is a smaller build for Apple silicon only.
 
+To see if a new version is out, choose **Leaf › Check for Updates…**. Leaf never checks on its own.
+
 ## Shortcuts
 
 | Action | Keys |
@@ -101,6 +104,7 @@ Requires macOS 15 or later. [Leaf.dmg](https://github.com/chengffei/leaf/release
 | Bookmark | `⌘D` |
 | Notes | `⇧⌘N` |
 | Look Up | `⌃⌘D` |
+| Read aloud or pause | `⇧⌘R` |
 
 ## Build from source
 
