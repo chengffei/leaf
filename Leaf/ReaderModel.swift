@@ -68,8 +68,8 @@ final class ReaderModel {
     private(set) var speechState = ReadAloud.State.stopped
     @ObservationIgnored private lazy var readAloud: ReadAloud = {
         let speaker = ReadAloud()
-        speaker.onStart = { [weak self] id in self?.call("leaf.readAloud.didStart('\(id)')") }
-        speaker.onFinish = { [weak self] id in self?.call("leaf.readAloud.didFinish('\(id)')") }
+        speaker.onStart = { [weak self] id in self?.speechCallback("didStart", id) }
+        speaker.onFinish = { [weak self] id in self?.speechCallback("didFinish", id) }
         return speaker
     }()
     var hoversTop = false // 鼠标在窗口顶部，用来浮现红绿灯与工具栏
@@ -78,6 +78,8 @@ final class ReaderModel {
     /// PDF 窗口才有；有它时翻页、目录、查找都交给 PDFKit，不调 JS
     @ObservationIgnored var pdf: PDFController? { didSet { isPDF = pdf != nil } }
     private(set) var isPDF = false
+    /// PDFKit 打不开这个文件（损坏、截断）
+    var pdfUnreadable = false
     /// PDF 的「第几页 / 共几页」，显示在右下角
     var pageLabel = ""
     /// PDF 缩放：相对「适合宽度」的百分比，只管这个窗口，不影响 EPUB 字号
@@ -206,8 +208,12 @@ final class ReaderModel {
 
     /// 开书时从磁盘读，推给页面画出来
     func loadAnnotations() {
+        saveNow()
+        if let twin = twins.first {
+            // 同一内容的另一份副本开着：它内存里的就是最新的
+            (annotations, canSaveAnnotations, saveFailed) = (twin.annotations, twin.canSaveAnnotations, twin.saveFailed)
         // 换排版方向会重开页面、再走到这里：磁盘上不是最新的（存失败过、或不许存）就用内存里的
-        if canSaveAnnotations && !saveFailed {
+        } else if canSaveAnnotations && !saveFailed {
             switch AnnotationStore.load(bookID) {
             case .ok(let items): annotations = items
             case .recovered(let items, let backup):
@@ -220,11 +226,16 @@ final class ReaderModel {
                      String(localized: "Leaf left the file as it is. New notes in this book won’t be saved."), reveal: file)
             }
         }
+        Self.open.add(self)
         pushAnnotations()
     }
 
-    /// 标注文件读不出来时为 false：一存就会盖掉原文件
-    @ObservationIgnored private var canSaveAnnotations = true
+    /// 载入过标注的窗口。同一内容的两个副本（哈希相同）各开一窗时，标注随时互相同步，谁存盘都不会盖掉对方的
+    private static let open = NSHashTable<ReaderModel>.weakObjects()
+    private var twins: [ReaderModel] { Self.open.allObjects.filter { $0 !== self && $0.bookID == bookID } }
+
+    /// 标注文件读不出来时为 false：一存就会盖掉原文件。标注页顶上据此常驻一行说明
+    private(set) var canSaveAnnotations = true
     /// 上次没存上：只提示一次，存上了再重新计
     @ObservationIgnored private var saveFailed = false
 
@@ -268,8 +279,25 @@ final class ReaderModel {
     func update(_ annotation: Annotation) {
         guard let i = annotations.firstIndex(where: { $0.id == annotation.id }) else { return }
         annotations[i] = annotation
-        sortAndSave()
-        pushAnnotations()
+        for twin in twins { twin.annotations = annotations }
+        // 笔记每敲一个字都发来一次：内存立刻更新，停下 400 毫秒再写盘
+        pendingSave?.cancel()
+        pendingSave = Task {
+            try? await Task.sleep(for: .milliseconds(400))
+            if !Task.isCancelled { sortAndSave() }
+        }
+    }
+
+    @ObservationIgnored private var pendingSave: Task<Void, Never>?
+
+    /// 还没写盘的笔记立刻写：关窗、退出、重开页面前
+    func saveNow() { if pendingSave != nil { sortAndSave() } }
+    static func saveAll() { open.allObjects.forEach { $0.saveNow() } }
+
+    /// 窗口关了
+    func closed() {
+        saveNow()
+        Self.open.remove(self)
     }
 
     /// 页面自己删掉了（卡片上的「删除」、再按 ⌘D）：只更新内存和磁盘
@@ -287,12 +315,19 @@ final class ReaderModel {
 
     /// 页面按书内顺序回报：JS 比较 CFI 比 Swift 方便
     func setOrder(_ ids: [String]) {
-        let rank = Dictionary(uniqueKeysWithValues: ids.enumerated().map { ($1, $0) })
+        // 标注文件手工合并过会有重复的 id，取第一个
+        let rank = Dictionary(ids.enumerated().map { ($1, $0) }, uniquingKeysWith: { first, _ in first })
         annotations.sort { (rank[$0.id.uuidString] ?? .max) < (rank[$1.id.uuidString] ?? .max) }
         sortAndSave()
     }
 
     private func sortAndSave() {
+        pendingSave?.cancel()
+        pendingSave = nil
+        for twin in twins {
+            twin.annotations = annotations
+            twin.pushAnnotations()
+        }
         guard canSaveAnnotations else { return }
         do {
             try AnnotationStore.save(annotations, for: bookID)
@@ -323,6 +358,8 @@ final class ReaderModel {
 
     /// 设置里删光了：清内存并让页面擦掉
     func annotationsDeleted() {
+        pendingSave?.cancel()
+        pendingSave = nil
         annotations = []
         // 文件已经删了，读不出来的那份也不在了，可以重新存
         canSaveAnnotations = true
@@ -348,6 +385,12 @@ final class ReaderModel {
     /// 没在念就从当前页开始，在念就暂停，暂停着就继续
     func toggleReadAloud() { if !isPDF { call("leaf.readAloud.toggle()") } }
     func stopReadAloud() { if !isPDF { call("leaf.readAloud.stop()") } }
+
+    /// id 是页面给的，编码后再拼进脚本
+    private func speechCallback(_ name: String, _ id: String) {
+        guard let json = encode(id) else { return }
+        call("leaf.readAloud.\(name)(\(json))")
+    }
 
     /// 页面发来的朗读消息：要念的句子、暂停继续、状态变化
     func handleSpeech(_ body: [String: Any]) {

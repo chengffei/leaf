@@ -52,6 +52,7 @@ xcodebuild -project Leaf.xcodeproj -scheme Leaf -configuration Debug \
 - 存储面板要 `com.apple.security.files.user-selected.read-write`：只有 read-only 时 `NSSavePanel` 静默不弹，日志里一句 `Unable to display save panel`（11-23 导出标注踩到）
 
 - **沙盒里的 WKWebView 需要 `com.apple.security.network.client`**，否则 WebContent 进程直接崩溃、页面全空。书始终只从本地读取。
+- **书里的脚本和联网靠 CSP 加内容规则挡**：foliate 的 iframe 必须带 `allow-scripts`（WebKit 的事件监听要它），上游要求使用方自己加 CSP。`BookSchemeHandler` 给每个响应带 `Content-Security-Policy`，书页是 blob，会继承。因此 `reader.html` 不能写内联脚本（放 `report.js`），页面要用新的资源来源得先改策略。CSP 管不到 `<link rel="preconnect">`，另用 `WKContentRuleList` 拦掉所有 http(s)。`/book` 的响应带 `nosniff`，免得书的字节被当成同源脚本引用
 - **foliate 的 `goTo` 失败只打日志不抛错**，页面会静默留白。`app.js` 已兜底：初始化后未渲染则退回第一节。
 - **不要用 `WKWebView.pageZoom` 调字号**：非 100% 时 foliate 分页混用缩放前后的尺寸，右侧会露出半截下一栏。
 - **章首空白栏**：书的 CSS 常给章节标题加 `page-break-before: always`，WebKit 多栏把它当断栏，每章前多出一整栏空白。`app.js` 只对每段开头那串元素取消断开。

@@ -26,9 +26,22 @@ struct ReaderView: NSViewRepresentable {
         webView.isInspectable = true
         #endif
 
-        context.coordinator.applied = prefs
-        webView.load(URLRequest(url: Self.pageURL(book: book, prefs: prefs)))
+        let coordinator = context.coordinator
+        coordinator.applied = prefs
+        Task {
+            await Self.blockNetwork(config.userContentController)
+            webView.load(URLRequest(url: Self.pageURL(book: book, prefs: coordinator.applied ?? prefs)))
+        }
         return webView
+    }
+
+    /// 书页一律不联网。CSP（BookSchemeHandler）管住了脚本和各类资源，管不到 <link rel="preconnect">，
+    /// 书里写一句就会去连外面的主机，所以再加一条内容规则。规则编译失败也照常开书
+    static func blockNetwork(_ controller: WKUserContentController) async {
+        let rules = #"[{"trigger": {"url-filter": "^https?:"}, "action": {"type": "block"}}]"#
+        if let list = try? await WKContentRuleListStore.default().compileContentRuleList(forIdentifier: "offline", encodedContentRuleList: rules) {
+            controller.add(list)
+        }
     }
 
     /// 书页地址：排版参数随首屏一起带上，避免先按默认排一遍再跳；位置取当前存的
@@ -56,7 +69,7 @@ struct ReaderView: NSViewRepresentable {
     }
 
     static func dismantleNSView(_ webView: WKWebView, coordinator: Coordinator) {
-        coordinator.stopSpeech() // 关窗就住口
+        coordinator.windowClosed()
         webView.configuration.userContentController.removeAllScriptMessageHandlers()
     }
 
@@ -82,7 +95,10 @@ struct ReaderView: NSViewRepresentable {
 
         @objc private func annotationsDeleted(_ note: Notification) { model.annotationsDeleted() }
 
-        func stopSpeech() { model.resetSpeech() }
+        func windowClosed() {
+            model.resetSpeech() // 关窗就住口
+            model.closed()
+        }
 
         private static let decoder: JSONDecoder = { let d = JSONDecoder(); d.dateDecodingStrategy = .iso8601; return d }()
         private func annotation(from body: [String: Any]) -> Annotation? {
@@ -91,7 +107,8 @@ struct ReaderView: NSViewRepresentable {
         }
 
         func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
-            guard let body = message.body as? [String: Any], let type = body["type"] as? String else { return }
+            // 只认阅读页自己发的，书页 iframe 里发来的不理
+            guard message.frameInfo.isMainFrame, let body = message.body as? [String: Any], let type = body["type"] as? String else { return }
             switch type {
             case "relocate":
                 if let cfi = body["cfi"] as? String { ReadingPosition.save(cfi, for: bookID) }
@@ -158,10 +175,7 @@ struct ReaderView: NSViewRepresentable {
             case "closeTOC":
                 if model.showsTOC { model.showsTOC = false }
             case "link":
-                if let href = body["href"] as? String, let url = URL(string: href),
-                   ["http", "https", "mailto"].contains(url.scheme) {
-                    NSWorkspace.shared.open(url)
-                }
+                if let href = body["href"] as? String, let url = URL(string: href) { openExternal(url) }
             case "ready":
                 log.info("ready \(String(describing: body), privacy: .public)")
                 model.loadAnnotations()
@@ -189,6 +203,11 @@ struct ReaderView: NSViewRepresentable {
             }
         }
 
+        /// 书里的外链只放行网页和邮件，别的协议（shortcuts、facetime、ssh…）会拉起其他应用
+        private func openExternal(_ url: URL) {
+            if ["http", "https", "mailto"].contains(url.scheme?.lowercased()) { NSWorkspace.shared.open(url) }
+        }
+
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
             webView.window?.makeFirstResponder(webView) // 打开即可用键盘翻页
         }
@@ -199,7 +218,7 @@ struct ReaderView: NSViewRepresentable {
             if url.scheme == BookSchemeHandler.scheme || ["blob", "about", "data"].contains(url.scheme ?? "") {
                 return .allow
             }
-            if action.navigationType == .linkActivated { NSWorkspace.shared.open(url) }
+            if action.navigationType == .linkActivated { openExternal(url) }
             return .cancel
         }
     }

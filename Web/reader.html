@@ -28,15 +28,7 @@
 <button id="bookmark" type="button" hidden aria-label="Bookmark"></button>
 <footer id="status"><span id="chapter"></span><input id="scrub" type="range" min="0" max="1000" value="0"><span id="percent"></span></footer>
 <div id="error" hidden></div>
-<script>
-const report = m => window.webkit?.messageHandlers?.leaf?.postMessage({ type: "error", message: m })
-addEventListener("error", e => report(`${e.message} @${e.filename}:${e.lineno}`))
-for (const level of ["error", "warn"]) {
-  const orig = console[level]
-  console[level] = (...a) => { orig(...a); report(`console.${level}: ${a.map(String).join(" ")}`) }
-}
-addEventListener("unhandledrejection", e => report(`unhandled: ${e.reason?.message ?? e.reason}\n${e.reason?.stack ?? ""}`))
-</script>
+<script src="report.js"></script>
 <script type="module" src="app.js"></script>
 </body>
 </html>

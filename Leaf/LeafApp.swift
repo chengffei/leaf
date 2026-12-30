@@ -25,6 +25,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
+    // 刚敲完的笔记可能还没写盘
+    func applicationWillTerminate(_ notification: Notification) { ReaderModel.saveAll() }
+
     // 关掉最后一本书 = 退出，不留空壳进程。
     // 不能用 applicationShouldTerminateAfterLastWindowClosed：打开面板也算窗口，
     // 面板一关（取消或选好书、书窗还没出来）就会被当成「最后一个窗口」而退出。

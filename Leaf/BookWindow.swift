@@ -27,7 +27,11 @@ struct BookWindow: View {
             Group {
                 if book.isPDF {
                     PDFReaderView(book: book, model: model, theme: settings.theme, zoom: model.pdfZoom)
-                        .overlay(alignment: .bottomTrailing) { PageLabel(model: model) }
+                        .overlay(alignment: .bottomTrailing) { if !model.pdfUnreadable { PageLabel(model: model) } }
+                        .overlay {
+                            // 文件损坏：不然是一扇空窗口
+                            if model.pdfUnreadable { ContentUnavailableView("Can’t open this book", systemImage: "exclamationmark.triangle") }
+                        }
                 } else {
                     ReaderView(book: book, model: model, prefs: settings.prefs)
                 }
@@ -686,6 +690,14 @@ struct NotesPanel: View {
     let model: ReaderModel
 
     var body: some View {
+        if !model.canSaveAnnotations {
+            Label("Leaf left the file as it is. New notes in this book won’t be saved.", systemImage: "exclamationmark.triangle")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 8)
+        }
         if model.annotations.isEmpty {
             ContentUnavailableView {
                 Label("No Notes Yet", systemImage: "highlighter")

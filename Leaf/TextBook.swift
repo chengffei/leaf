@@ -23,6 +23,14 @@ enum TextBook {
         if data.starts(with: [0xFF, 0xFE]) || data.starts(with: [0xFE, 0xFF]),
            let text = String(data: data, encoding: .utf16) { return text }
         if let text = String(data: data, encoding: .utf8) { return text }
+        // UTF-8 里混了几个坏字节（拼接、下载不完整）：读坏的不到正常多字节字符的一成，就还是 UTF-8。
+        // 中文 GBK、Big5 当 UTF-8 读，坏的远多于好的，不会误判
+        let utf8 = String(decoding: data, as: UTF8.self)
+        var good = 0, bad = 0
+        for scalar in utf8.unicodeScalars where scalar.value >= 0x80 {
+            if scalar == "\u{FFFD}" { bad += 1 } else { good += 1 }
+        }
+        if good > bad * 10 { return utf8 }
         // 只拿开头 64KB 判断编码（整本判断要一两秒），再整本转换；中途截断的半个字不影响判断
         let sample = data.prefix(65536)
         var converted: NSString?

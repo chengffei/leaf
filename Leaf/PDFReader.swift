@@ -1,3 +1,4 @@
+import os
 import PDFKit
 import SwiftUI
 
@@ -24,15 +25,17 @@ struct PDFReaderView: NSViewRepresentable {
 
 /// 页面着色：PDF 页面本身是白底黑字，画完原页再用混合模式盖一层，得到米黄、墨水屏、深色
 final class ThemedPage: PDFPage {
-    enum Tint { case none, multiply(CGColor), dark(bg: CGColor, fg: CGColor) }
-    nonisolated(unsafe) static var tint: Tint = .none
+    enum Tint: Sendable { case none, multiply(CGColor), dark(bg: CGColor, fg: CGColor) }
+    /// PDFKit 在后台线程画页，换主题在主线程写，读写都过锁
+    private static let tint = OSAllocatedUnfairLock(initialState: Tint.none)
+    static func setTint(_ value: Tint) { tint.withLock { $0 = value } }
 
     override func draw(with box: PDFDisplayBox, to context: CGContext) {
         super.draw(with: box, to: context)
         let rect = bounds(for: box)
         context.saveGState()
         defer { context.restoreGState() }
-        switch Self.tint {
+        switch Self.tint.withLock({ $0 }) {
         case .none:
             break
         case let .multiply(color):
@@ -106,6 +109,7 @@ final class PDFController: NSObject, PDFDocumentDelegate {
     private func loadMeta(fallbackTitle: String) {
         let attrs = document?.documentAttributes ?? [:]
         let title = (attrs[PDFDocumentAttribute.titleAttribute] as? String)?.trimmingCharacters(in: .whitespaces) ?? ""
+        model?.pdfUnreadable = document == nil
         model?.title = title.isEmpty ? fallbackTitle : title
         model?.author = (attrs[PDFDocumentAttribute.authorAttribute] as? String) ?? ""
     }
@@ -300,7 +304,7 @@ final class PDFController: NSObject, PDFDocumentDelegate {
                 ? .dark(bg: NSColor(hex: theme.pageBackgroundHex(dark: dark)).cgColor, fg: NSColor(hex: 0xE5E5E7).cgColor)
                 : .none
         }
-        ThemedPage.tint = tint
+        ThemedPage.setTint(tint)
         view.backgroundColor = NSColor(hex: theme.pdfBackgroundHex(dark: dark))
         redraw()
     }

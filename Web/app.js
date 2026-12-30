@@ -8,6 +8,9 @@ import { chunkSections } from './chunks.js'
 import { relocateAnnotations } from './relocate.js'
 import { makeReadAloud, SPEAK_KEY } from './readaloud.js'
 
+// 书里的页面可以引用同源的 app.js；只在顶层页面里跑
+if (window !== top) throw new Error('not the reader page')
+
 const $ = s => document.querySelector(s)
 const post = msg => window.webkit?.messageHandlers?.leaf?.postMessage(msg)
 // Debug 构建才回报耗时（Swift 侧写进日志），正式版这个函数是空的
@@ -289,6 +292,15 @@ document.body.prepend(view)
 // 念到的那句：蓝色；墨水屏主题只有灰阶
 const readAloud = makeReadAloud({ view, post, perf, color: () => effectiveTheme() === 'eink' ? '#6e6e6e' : '#0a84ff' })
 
+// 开书时恢复的位置，读者动过才往回写：存的位置对不上（TXT 分章规则改过等）时会落到书首或别处，
+// 一开书就写回去，原来的位置就没了
+let holdPosition = query.has('cfi')
+// 读者亲手翻页、跳转
+const userMoved = () => {
+  holdPosition = false
+  readAloud.userMoved()
+}
+
 // 目录交给原生侧栏：嵌套树压平成带缩进层级的列表
 const flatTOC = (items, depth = 0, out = []) => {
   for (const { label, href, subitems } of items ?? []) {
@@ -311,8 +323,8 @@ globalThis.leaf = {
     if (reopen) return post({ type: 'reopen' })
     applyStyles()
   },
-  back() { readAloud.userMoved(); view.history.back() },
-  forward() { readAloud.userMoved(); view.history.forward() },
+  back() { userMoved(); view.history.back() },
+  forward() { userMoved(); view.history.forward() },
   prev() { turn(() => view.goLeft()) },
   next() { turn(() => view.goRight()) },
   search(query) { runFind(query) },
@@ -369,7 +381,7 @@ const turn = go => {
   pagesSinceJump++
   updateBack()
   lastTurn = { at: Date.now(), bytes: bytesAt(lastLocation) } // 给阅读速度采样
-  readAloud.userMoved()
+  userMoved()
   go()
 }
 const onKey = e => {
@@ -549,7 +561,7 @@ let backLabel = null, pagesSinceJump = 0
 const jumpTo = href => {
   backLabel = view.lastLocation?.tocItem?.label?.trim() || t('where you were')
   pagesSinceJump = 0
-  readAloud.userMoved()
+  userMoved()
   return view.goTo(href).catch(e => post({ type: 'error', message: String(e) }))
 }
 const updateBack = () => {
@@ -560,7 +572,7 @@ const updateBack = () => {
 }
 $('#back').addEventListener('click', () => {
   backLabel = null
-  readAloud.userMoved()
+  userMoved()
   view.history.back()
 })
 // ---- 查找：输入框和结果列表在原生面板里，这里只管搜、画高亮、跳 ----
@@ -619,7 +631,7 @@ const goToFindResult = i => {
   if (!n) return
   find.index = ((i % n) + n) % n
   postFind(find.run && find.index >= 0 ? 'done' : 'idle')
-  readAloud.userMoved()
+  userMoved()
   view.goTo(find.results[find.index].cfi).catch(e => post({ type: 'error', message: String(e) }))
 }
 const stepFind = step => goToFindResult(find.index + step)
@@ -642,7 +654,7 @@ const closeGoTo = () => {
 const jumpToFraction = f => {
   backLabel = view.lastLocation?.tocItem?.label?.trim() || t('where you were')
   pagesSinceJump = 0
-  readAloud.userMoved()
+  userMoved()
   return view.goToFraction(Math.min(Math.max(f, 0), 1)).catch(e => post({ type: 'error', message: String(e) }))
 }
 $('#goto-input').addEventListener('keydown', e => {
@@ -810,14 +822,18 @@ view.addEventListener('create-overlay', e => {
 let annotsRun = 0
 const setAnnotations = async list => {
   const t0 = performance.now()
-  for (const a of annots.values()) if (a.kind === 'highlight' && loadedIndices().has(a.index)) removeOverlay(a)
-  annots.clear()
+  const old = [...annots.values()]
   const run = ++annotsRun
   if (query.has('text') && list?.length) {
     const moved = await relocateAnnotations(view, list)
     if (run !== annotsRun) return // 等的时候又推来了新的一份
     if (moved.length) post({ type: 'relocated', items: moved.map(({ id, cfi, chapter }) => ({ id, cfi, chapter })) })
     perf('relocateAnnotations', t0, { count: list.length, moved: moved.length })
+  }
+  // 等完再换掉旧的：笔记卡片可能开着，先清空的话，等的时候敲的字找不到自己那条
+  for (const a of old) {
+    if (a.kind === 'highlight' && loadedIndices().has(a.index)) removeOverlay(a)
+    annots.delete(a.cfi)
   }
   for (const a of list ?? []) annots.set(a.cfi, a)
   await Promise.all([...annots.values()].map(resolveIndex))
@@ -959,6 +975,7 @@ for (const dot of $('#annot').querySelectorAll('[data-color]')) {
   })
 }
 $('#annot-note').placeholder = t('Add a note')
+$('#annot-note').addEventListener('input', saveNote) // 每敲一个字就交给 Swift，写盘的节奏由它定；关窗、退出时不会丢
 $('#annot-note').addEventListener('blur', saveNote)
 $('#annot-note').addEventListener('keydown', e => { if (e.key === 'Enter' && e.metaKey) { e.preventDefault(); closeAnnot() } })
 $('#annot-copy').textContent = t('Copy')
@@ -1068,7 +1085,8 @@ try {
     if (turnAt) { perf('turn', turnAt); turnAt = 0 }
     updateBookmark()
     readAloud.relocated()
-    post({ type: 'relocate', cfi, fraction, tocHref: tocItem?.href ?? null })
+    if (readAloud.active) holdPosition = false // 朗读自己翻的页也算读到了
+    post({ type: 'relocate', cfi: holdPosition ? null : cfi, fraction, tocHref: tocItem?.href ?? null })
   })
   view.addEventListener('link', e => {
     const shown = footnotes.handle(view.book, e)
