@@ -331,9 +331,9 @@ final class ReaderSettings {
 
     var allPresets: [Preset] { Preset.builtins + customPresets }
 
-    /// 当前设置正好等于哪个预设；都不是就 nil（界面显示「自定义」）
-    var currentPreset: Preset? {
-        allPresets.first { $0.matches(self) }
+    /// 当前设置正好等于哪个预设（allPresets 里的位置）；都不是就 nil（界面显示「自定义」）
+    var currentPreset: Int? {
+        allPresets.firstIndex { $0.matches(self) }
     }
 
     func savePreset(named name: String) {

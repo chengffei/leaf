@@ -201,9 +201,10 @@ export const makeReadAloud = ({ view, post, color, perf = () => {} }) => {
     // 连着好几节都没有可念的字（插图、空白页）就停，别一路翻下去
     if (++emptySections > 8) return stop()
     await view.renderer.nextSection()
-    if (mine !== run || state !== 'playing') return
+    if (mine !== run || state === 'stopped') return
     const now = view.renderer.getContents()[0]?.doc
     if (!now || now === doc) return stop() // 没有下一节了：全书念完
+    if (state === 'paused') { stale = true; return } // 等下一节的时候按了暂停：继续时从这一节排
     begin(false)
   }
   const stop = () => {

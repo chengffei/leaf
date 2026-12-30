@@ -31,7 +31,7 @@ private struct ReadingSettings: View {
                     }
                 }
                 ForEach(settings.customPresets) { preset in
-                    LabeledContent(preset.displayName) {
+                    LabeledContent(preset.name) {
                         Button("Delete") { settings.deletePreset(preset) }
                             .buttonStyle(.borderless)
                             .foregroundStyle(.secondary)
@@ -215,26 +215,27 @@ extension Notification.Name {
     static let annotationsDeleted = Notification.Name("LeafAnnotationsDeleted")
 }
 
-/// 预设下拉：内置四套在前，自定义在后；当前设置不等于任何预设时显示「自定义」
+/// 预设下拉：内置四套在前，自定义在后；当前设置不等于任何预设时显示「自定义」。
+/// 选项按位置认，不按名字：自定义的可以和内置的同名
 struct PresetPicker: View {
     @Bindable var settings: ReaderSettings
 
     var body: some View {
         Picker("Layout Preset", selection: selection) {
-            Text("Custom").tag("")
-            ForEach(Preset.builtins) { Text($0.displayName).tag($0.name) }
+            Text("Custom").tag(-1)
+            ForEach(Preset.builtins.indices, id: \.self) { Text(Preset.builtins[$0].displayName).tag($0) }
             if !settings.customPresets.isEmpty {
                 Divider()
-                ForEach(settings.customPresets) { Text($0.name).tag($0.name) }
+                ForEach(Preset.builtins.count..<settings.allPresets.count, id: \.self) { Text(settings.allPresets[$0].name).tag($0) }
             }
         }
     }
 
-    private var selection: Binding<String> {
+    private var selection: Binding<Int> {
         Binding(
-            get: { settings.currentPreset?.name ?? "" },
-            set: { name in
-                if let preset = settings.allPresets.first(where: { $0.name == name }) { settings.apply(preset) }
+            get: { settings.currentPreset ?? -1 },
+            set: { index in
+                if settings.allPresets.indices.contains(index) { settings.apply(settings.allPresets[index]) }
             }
         )
     }

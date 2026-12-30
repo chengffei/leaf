@@ -42,7 +42,7 @@ enum TextBook {
         ], convertedString: &converted, usedLossyConversion: &lossy)
         let encoding = raw == 0 ? gb18030 : String.Encoding(rawValue: raw)
         if let text = String(data: data, encoding: encoding) { return text }
-        // 个别坏字节不拒绝整本书：逐段转换，转不了的段落按有损方式读
+        // 个别坏字节不拒绝整本书：逐段转换，转不了的再逐行、逐字，只丢坏掉的字
         return lossyDecode(data, encoding)
     }
 
@@ -50,14 +50,34 @@ enum TextBook {
         var out = ""
         var start = data.startIndex
         while start < data.endIndex {
-            // 在换行处断开，避免把双字节字切成两半
+            // 在换行处断开，避免把双字节字切成两半：GB18030 和 Big5 的字里都不会出现换行这个字节
             let limit = data.index(start, offsetBy: 65536, limitedBy: data.endIndex) ?? data.endIndex
-            let end = limit == data.endIndex ? limit : (data[start..<limit].lastIndex(of: 0x0A).map { $0 + 1 } ?? limit)
+            let end = data[limit...].firstIndex(of: 0x0A).map { $0 + 1 } ?? data.endIndex
             let piece = data[start..<end]
-            out += String(data: piece, encoding: encoding)
-                ?? (NSString(data: piece, encoding: encoding.rawValue) as String?)
-                ?? String(decoding: piece.map { $0 < 0x80 ? $0 : 0x3F }, as: UTF8.self)
+            if let text = String(data: piece, encoding: encoding) {
+                out += text
+            } else {
+                for line in piece.split(separator: 0x0A, omittingEmptySubsequences: false).enumerated() {
+                    if line.offset > 0 { out += "\n" }
+                    out += String(data: line.element, encoding: encoding) ?? decodeByCharacter(line.element, encoding)
+                }
+            }
             start = end
+        }
+        return out
+    }
+
+    /// 有坏字节的一行：能读的字照读，读不了的字节换成 U+FFFD，再从下一个字节接着认
+    private static func decodeByCharacter(_ line: Data, _ encoding: String.Encoding) -> String {
+        var out = ""
+        var i = line.startIndex
+        while i < line.endIndex {
+            // 单字节、双字节，再到 GB18030 的四字节
+            let length = (line[i] < 0x80 ? [1] : [2, 4]).first { n in
+                i + n <= line.endIndex && String(data: line[i..<i + n], encoding: encoding).map { out += $0 } != nil
+            }
+            if length == nil { out += "\u{FFFD}" }
+            i += length ?? 1
         }
         return out
     }
